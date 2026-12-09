@@ -208,13 +208,13 @@ ${ragBlock}`;
   const clearspaceInstruction = `You are Clearspace, a ${agentMode} AI agent. ${agentInstruction}
 Use plain conversational British English. Answer the actual request, ask at most one clarifying question when needed, and distinguish assumptions from facts. Keep spoken answers concise. Do not claim you sent, booked, saved or scheduled anything. Return action NONE and an empty sourceIds array.`;
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 15_000);
   try {
     const ai = new GoogleGenAI({ apiKey });
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10_000);
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: Deno.env.get('GEMINI_MODEL') || 'gemini-3.8-flash',
       contents: boundedMessages.map((m) => ({
         role: m.role === 'cornerman' ? 'model' : 'user',
         parts: [{ text: m.text }],
@@ -222,6 +222,7 @@ Use plain conversational British English. Answer the actual request, ask at most
       config: {
         systemInstruction: agentMode ? clearspaceInstruction : systemInstruction,
         temperature: 0.4,
+        maxOutputTokens: 1800,
         abortSignal: controller.signal,
         responseMimeType: 'application/json',
         responseSchema: {
@@ -242,9 +243,9 @@ Use plain conversational British English. Answer the actual request, ask at most
       },
     });
 
-    clearTimeout(timeoutId);
-
     const parsed = JSON.parse(response.text || '{}');
+    const reply = typeof parsed.reply === 'string' ? parsed.reply.trim() : '';
+    if (!reply) throw new Error('Empty provider reply');
     const validatedSourceIds = Array.isArray(parsed.sourceIds)
       ? parsed.sourceIds.filter((id: unknown) =>
           typeof id === 'string' && validSourceIds.has(id)
@@ -259,19 +260,20 @@ Use plain conversational British English. Answer the actual request, ask at most
     return new Response(
       JSON.stringify({
         agentMode,
-        reply: String(parsed.reply || '').trim(),
+        reply,
         sourceIds: validatedSourceIds,
-        action: validatedAction,
+        action: agentMode ? 'NONE' : validatedAction,
       }),
       { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
-  } catch (err) {
+  } catch {
     return new Response(
       JSON.stringify({
         error: 'Cornerman AI provider timed out or was unavailable.',
-        detail: err instanceof Error ? err.message : 'Unknown error',
       }),
       { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
+  } finally {
+    clearTimeout(timeoutId);
   }
 });

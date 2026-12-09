@@ -1022,21 +1022,25 @@ export async function requestCornermanCompanion(options: {
   const retrievedChunks = options.agentMode ? [] : retrieveSupportingSections(bounded);
 
   // 3. Determine server-side endpoint URL (Supabase Edge Function if configured)
-  const endpointUrl = options.supabaseUrl
-    ? `${options.supabaseUrl.replace(/\/$/, '')}/functions/v1/cornerman`
+  const agentUrl = 'https://ourjkryqkcpugqpkurjg.supabase.co';
+  const agentAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im91cmprcnlxa2NwdWdxcGt1cmpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MDU2MzUsImV4cCI6MjExMjM4MTYzNX0.9kJ03H3S94oI32ZtrjpY_zOy5sbDAmiBdnOKz8zuxEc';
+  const endpointBase = options.agentMode ? agentUrl : options.supabaseUrl;
+  const requestKey = options.agentMode ? agentAnonKey : options.supabaseAnonKey;
+  const endpointUrl = endpointBase
+    ? `${endpointBase.replace(/\/$/, '')}/functions/v1/cornerman`
     : '';
 
   if (endpointUrl) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 18_000);
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
 
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
       };
-      if (options.supabaseAnonKey) {
-        headers['Authorization'] = `Bearer ${options.supabaseAnonKey}`;
-        headers['apikey'] = options.supabaseAnonKey;
+      if (requestKey) {
+        headers['Authorization'] = `Bearer ${requestKey}`;
+        headers['apikey'] = requestKey;
       }
 
       const res = await fetch(endpointUrl, {
@@ -1055,11 +1059,9 @@ export async function requestCornermanCompanion(options: {
         }),
       });
 
-      clearTimeout(timeoutId);
-
       if (res.ok) {
         const data = await res.json();
-        if (!options.agentMode || data.agentMode === options.agentMode) {
+        if (typeof data?.reply === 'string' && data.reply.trim() && (!options.agentMode || data.agentMode === options.agentMode)) {
           return validateStructuredResponse(data, 'live');
         }
       }
@@ -1071,8 +1073,10 @@ export async function requestCornermanCompanion(options: {
     } catch {
       return fallback(
         'builtin_fallback',
-        'Companion AI endpoint is unreachable — using built-in interactive coach.'
+        'Clearspace could not reach its AI service. You can retry or continue with your saved plan.'
       );
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 

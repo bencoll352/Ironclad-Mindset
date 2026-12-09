@@ -1,3 +1,4 @@
+import { ClearspaceAvailability } from './ClearspaceAvailability';
 import { useState } from 'react';
 import { ArrowRight, BriefcaseBusiness, CalendarDays, Compass, FileText, MessageSquare, Search } from 'lucide-react';
 import type { AgentMode } from '../services/cornermanEngine';
@@ -121,6 +122,9 @@ export function ClearspaceWorkflows({ mode, onPrepare }: { mode: AgentMode; onPr
         {notice && <p role="status" className="text-sm">{notice}</p>}
       </form>
       </div>
+      {(['schedule_review', 'appointments'].includes(active.source)) && (
+        <ClearspaceAvailability onUse={summary => setContext(previous => [previous, summary].filter(Boolean).join('\n').slice(0, 800))} />
+      )}
     </section>
   );
 }

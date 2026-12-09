@@ -1,3 +1,5 @@
+import { ClearspaceTwenty } from './modules/ClearspaceTwenty';
+import { ClearspaceReview } from './modules/ClearspaceReview';
 import { ClearspaceWorkflows } from './modules/ClearspaceWorkflows';
 import { ClearspacePlan } from './modules/ClearspacePlan';
 import type { AgentMode } from './services/cornermanEngine';
@@ -1020,7 +1022,11 @@ export function App() {
                     setActiveModule('fuel');
                   }}
                 />
-                {agentMode && <ClearspacePlan key={agentMode} mode={agentMode} />}
+                {agentMode === 'business' && <ClearspaceTwenty />}
+                {agentMode && <>
+                  <ClearspaceReview key={'review-' + agentMode} mode={agentMode} messages={agentMessages[agentMode]} />
+                  <ClearspacePlan key={'plan-' + agentMode} mode={agentMode} />
+                </>}
                 </div>
               )}
 
