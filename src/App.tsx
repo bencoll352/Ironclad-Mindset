@@ -1,6 +1,6 @@
 import { ClearspaceTwenty } from './modules/ClearspaceTwenty';
 import { ClearspaceReview } from './modules/ClearspaceReview';
-import { ClearspaceWorkflows } from './modules/ClearspaceWorkflows';
+import { ClearspaceWorkflows, ClearspaceWorkspaceHeader } from './modules/ClearspaceWorkflows';
 import { ClearspacePlan } from './modules/ClearspacePlan';
 import type { AgentMode } from './services/cornermanEngine';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -982,15 +982,12 @@ export function App() {
 
               {activeModule === 'cornerman' && (
                 <div className="space-y-5">
-                <nav aria-label="Clearspace agents" className="flex flex-wrap gap-2">
-                  {(['personal', 'business'] as const).map(mode => <button key={mode} type="button"
-                    aria-pressed={agentMode === mode} onClick={() => setAgentMode(mode)}
-                    className={agentMode === mode ? 'iron-btn-primary px-4 py-2' : 'iron-btn-secondary px-4 py-2'}>
-                    {mode === 'personal' ? 'Personal agent' : 'Business agent'}
-                  </button>)}
-                </nav>
+                {agentMode ? <ClearspaceWorkspaceHeader mode={agentMode} onMode={setAgentMode} /> : (
+                  <button type="button" onClick={() => setAgentMode('personal')} className="iron-btn-secondary px-3 py-2 text-sm">Open Clearspace agents</button>
+                )}
                 {agentMode && <ClearspaceWorkflows key={'workflows-' + agentMode} mode={agentMode}
                   onPrepare={text => setPreparedRequest({ mode: agentMode, text })} />}
+                <div id="clearspace-conversation">
                 <TheCornermanModule
                   preparedRequest={preparedRequest?.mode === agentMode ? preparedRequest ?? undefined : undefined}
                   agentMode={agentMode}
@@ -1022,10 +1019,11 @@ export function App() {
                     setActiveModule('fuel');
                   }}
                 />
-                {agentMode === 'business' && <ClearspaceTwenty />}
+                </div>
+                {agentMode === 'business' && <div id="clearspace-twenty"><ClearspaceTwenty /></div>}
                 {agentMode && <>
-                  <ClearspaceReview key={'review-' + agentMode} mode={agentMode} messages={agentMessages[agentMode]} />
-                  <ClearspacePlan key={'plan-' + agentMode} mode={agentMode} />
+                  <div id="clearspace-reviewed"><ClearspaceReview key={'review-' + agentMode} mode={agentMode} messages={agentMessages[agentMode]} /></div>
+                  <div id="clearspace-plan"><ClearspacePlan key={'plan-' + agentMode} mode={agentMode} /></div>
                 </>}
                 </div>
               )}

@@ -441,3 +441,18 @@ html.night-shift {
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
 }
+
+.clearspace-workspace-header {
+  border-block-end: 1px solid var(--border-subtle);
+  padding-block-end: 1rem;
+}
+.clearspace-workspace-nav a {
+  padding: .4rem .65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: .875rem;
+}
+.clearspace-workspace-nav a:hover { background: var(--brand-claret-tint); }
+[id^="clearspace-"] { scroll-margin-top: 6rem; }

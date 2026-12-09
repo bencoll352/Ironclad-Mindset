@@ -169,7 +169,7 @@ Deno.serve(async (req: Request) => {
     });
   }
 
-  const apiKey = Deno.env.get('GEMINI_API_KEY');
+  const apiKey = Deno.env.get('GEMINI_API_KEY') || Deno.env.get('GOOGLE_API_KEY') || Deno.env.get('GOOGLE_GENERATIVE_AI_API_KEY');
   if (!apiKey) {
     return new Response(
       JSON.stringify({

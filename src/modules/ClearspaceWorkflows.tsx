@@ -37,6 +37,58 @@ const workflows = {
   ],
 };
 
+export function ClearspaceWorkspaceHeader({ mode, onMode }: { mode: AgentMode; onMode: (mode: AgentMode) => void }) {
+  const options = workflows[mode];
+  const roles = [...new Set(options.map(workflow => workflow.role))];
+  return (
+    <header className="clearspace-workspace-header space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <span className="clearspace-workflow-icon"><Compass size={20} aria-hidden="true" /></span>
+          <div>
+            <h1 className="font-display text-3xl">Clearspace</h1>
+            <p className="mt-1 text-sm">{mode === 'business' ? 'Prepare business decisions, client work and reviewed CRM updates.' : 'Plan your time, work through decisions and prepare for conversations.'}</p>
+          </div>
+        </div>
+        <nav aria-label="Choose Clearspace agent" className="flex flex-wrap gap-2">
+          {(['personal', 'business'] as const).map(agent => (
+            <button key={agent} type="button" aria-pressed={mode === agent} onClick={() => onMode(agent)}
+              className={mode === agent ? 'iron-btn-primary px-3 py-2 text-sm' : 'iron-btn-secondary px-3 py-2 text-sm'}>
+              {agent === 'personal' ? 'Personal agent' : 'Business agent'}
+            </button>
+          ))}
+        </nav>
+      </div>
+      <nav aria-label="Clearspace workspace" className="clearspace-workspace-nav flex flex-wrap gap-2">
+        <a href="#clearspace-abilities">What it can do</a>
+        <a href="#clearspace-workflows">Choose a workflow</a>
+        <a href="#clearspace-conversation">Chat &amp; voice</a>
+        <a href="#clearspace-reviewed">Reviewed work</a>
+        <a href="#clearspace-plan">Plan &amp; reminder</a>
+        {mode === 'business' && <a href="#clearspace-twenty">Twenty CRM</a>}
+      </nav>
+      <section id="clearspace-abilities" className="iron-surface p-4" aria-labelledby="clearspace-abilities-title">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="clearspace-abilities-title" className="font-display text-lg">Specialist abilities</h2>
+          <span className="text-xs">{options.length} workflows ? {roles.length} specialist roles</span>
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {roles.map(role => (
+            <div key={role}>
+              <h3 className="text-xs font-semibold">{role}</h3>
+              <ul className="mt-1 space-y-1 text-sm">
+                {options.filter(workflow => workflow.role === role).map(workflow => (
+                  <li key={workflow.id}><a className="underline underline-offset-2" href={'#clearspace-workflow-' + workflow.id}>{workflow.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </header>
+  );
+}
+
 export function ClearspaceWorkflows({ mode, onPrepare }: { mode: AgentMode; onPrepare: (draft: string) => void }) {
   const options = workflows[mode];
   const [selected, setSelected] = useState(options[0].id);
@@ -56,7 +108,7 @@ export function ClearspaceWorkflows({ mode, onPrepare }: { mode: AgentMode; onPr
       </header>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {options.map(({ icon: Icon, ...workflow }, index) => (
-          <article key={workflow.id} data-tone={index % 4}
+          <article key={workflow.id} id={'clearspace-workflow-' + workflow.id} data-tone={index % 4}
             className={`iron-card clearspace-outcome flex flex-col gap-3 p-4 ${selected === workflow.id ? 'clearspace-workflow-selected' : ''}`}>
             <div className="flex items-center gap-2">
               <span className="clearspace-workflow-icon"><Icon size={18} aria-hidden="true" /></span>
