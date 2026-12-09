@@ -1,3 +1,8 @@
+import {
+  Activity, BookOpen, Brain, Briefcase, CircleHelp, ClipboardList, Download,
+  Dumbbell, FlaskConical, HeartHandshake, Moon, Shield,
+  Trophy, Users, Utensils, Wind, Zap,
+} from 'lucide-react';
 import { useState } from 'react';
 
 const STADIUM_AND_PUB_SWAPS = [
@@ -40,18 +45,40 @@ const charities = [
   { name: 'Adfam', about: 'Information and support for families and friends affected by someone else’s substance use.', action: 'Find family support', support: 'https://adfam.org.uk/', donate: 'https://cafdonate.cafonline.org/393#!/DonationDetails%23%2FDonationDetails' },
   { name: 'Alcohol Change UK', about: 'Explore drinking concerns, treatment options and ways to ask for help.', action: 'Explore alcohol support', support: 'https://alcoholchange.org.uk/help-and-support/get-help-now', donate: 'https://alcoholchange.org.uk/get-involved/donate' },
 ];
-const guides: { file: string; title: string; section: string; tags: string[]; description?: string; web?: boolean }[] = [
+const sectionStyles = {
+  'Recovery and habits': { icon: Brain, tone: 'claret' },
+  'Nutrition and fuel': { icon: Utensils, tone: 'gold' },
+  'Everyday wellbeing': { icon: Activity, tone: 'blue' },
+  'Family and social life': { icon: Users, tone: 'rose' },
+  'Workplace wellbeing': { icon: Briefcase, tone: 'slate' },
+  'Football and matchdays': { icon: Trophy, tone: 'green' },
+} as const;
+
+const guideIcons = {
+  'ironclad-1': Brain, 'ironclad-2': Shield, 'ironclad-3': Wind, 'ironclad-4': Activity,
+  'ironclad-5': Utensils, 'ironclad-6': Moon, 'ironclad-7': Dumbbell, 'ironclad-8': Trophy,
+  'ironclad-9': Users, 'ironclad-10': Briefcase, 'ironclad-11': ClipboardList,
+  'ironclad-12': Zap, 'ironclad-13': Shield, 'ironclad-14': FlaskConical, 'ironclad-15': Dumbbell,
+  'asking-for-help': CircleHelp, 'difficult-moments': ClipboardList,
+  'supporting-someone': HeartHandshake, 'mind-management': BookOpen,
+};
+
+const guides: { file: keyof typeof guideIcons; title: string; section: keyof typeof sectionStyles; tags: string[]; description?: string; web?: boolean }[] = [
   { file: 'ironclad-1', title: 'Habit Rewiring Manual', section: 'Recovery and habits', tags: ["Habits","Triggers"] },
   { file: 'ironclad-2', title: 'Bet-Free Blueprint', section: 'Recovery and habits', tags: ["Gambling","Habits"] },
   { file: 'ironclad-3', title: 'Smoke and Vape Exit Playbook', section: 'Recovery and habits', tags: ["Smoking","Vaping"] },
   { file: 'ironclad-4', title: 'Clean and Clear: The First 90 Days', section: 'Recovery and habits', tags: ["Drug recovery","Early recovery"] },
-  { file: 'ironclad-5', title: 'The Cook’s Brain Fuel Bible', section: 'Everyday wellbeing', tags: ["Nutrition","Cooking"] },
+  { file: 'ironclad-5', title: 'The Cook’s Brain Fuel Bible', section: 'Nutrition and fuel', tags: ["Nutrition","Cooking"] },
   { file: 'ironclad-6', title: '3 AM Sleep and Burnout Reset', section: 'Everyday wellbeing', tags: ["Sleep","Burnout"] },
   { file: 'ironclad-7', title: 'Move the Iron Training Guide', section: 'Everyday wellbeing', tags: ["Movement","Training"] },
   { file: 'ironclad-8', title: 'UK Sober Social Matchday Manual', section: 'Football and matchdays', tags: ["Alcohol-free","Football"] },
   { file: 'ironclad-9', title: 'In Their Corner Family Guide', section: 'Family and social life', tags: ["Family","Recovery support"] },
   { file: 'ironclad-10', title: 'UK Workplace Leaders Playbook', section: 'Workplace wellbeing', tags: ["Leadership","Workplace"] },
   { file: 'ironclad-11', title: '30-Day Team Reset Challenge', section: 'Workplace wellbeing', tags: ["Teams","Workplace"] },
+  { file: 'ironclad-12', title: 'B Vitamins, Brain and Energy', section: 'Nutrition and fuel', tags: ['B vitamins', 'Energy', 'Nutrition'], description: 'A guide to B vitamins and their role in the body.' },
+  { file: 'ironclad-13', title: 'Vitamins A, C and D', section: 'Nutrition and fuel', tags: ['Vitamins', 'Mood', 'Immunity'], description: 'An overview of vitamins A, C and D, with food sources.' },
+  { file: 'ironclad-14', title: 'Magnesium, Zinc and Iron', section: 'Nutrition and fuel', tags: ['Minerals', 'Magnesium', 'Zinc', 'Iron'], description: 'A guide to three minerals and the foods that provide them.' },
+  { file: 'ironclad-15', title: 'Protein and Fuel Rebuilding Guide', section: 'Nutrition and fuel', tags: ['Protein', 'Meals', 'Nutrition'], description: 'Practical ways to plan meals with protein and fuel.' },
   { file: 'asking-for-help', section: 'Recovery and habits', tags: ['Alcohol-free', 'Drug recovery'], web: true, title: 'Asking for help', description: 'What to say when you first contact a GP or a local alcohol or drug service.' },
   { file: 'difficult-moments', section: 'Recovery and habits', tags: ['Triggers', 'Worksheet'], web: true, title: 'My plan for a difficult moment', description: 'A one-page worksheet for spotting a trigger, choosing a next step and asking someone to stay in touch.' },
   { file: 'supporting-someone', section: 'Family and social life', tags: ['Family', 'Recovery support'], web: true, title: 'When someone you love is struggling', description: 'Ways to open a conversation, offer practical help and find support for yourself.' },
@@ -64,7 +91,8 @@ export function InformationLibrary() {
   const matches = guides.filter(guide =>
     [guide.title, guide.section, guide.description, ...guide.tags].join(' ').toLowerCase().includes(search)
   );
-  const sections = [...new Set(matches.map(guide => guide.section))];
+  const sections = (Object.keys(sectionStyles) as Array<keyof typeof sectionStyles>)
+    .filter(section => matches.some(guide => guide.section === section));
   const base = import.meta.env.BASE_URL + 'guides/';
   return <section aria-labelledby="library-title" className="space-y-6">
     <header>
@@ -77,21 +105,36 @@ export function InformationLibrary() {
         placeholder="Try sleep, family or gambling" className="iron-surface mt-2 block w-full px-3 py-2" />
     </label>
     {!matches.length && <p role="status">No guides match your search.</p>}
-    {sections.map(section => <section key={section} aria-label={section} className="space-y-3">
-      <h2 className="font-display text-2xl">{section}</h2>
-      <div className="grid gap-4 md:grid-cols-2">
-        {matches.filter(guide => guide.section === section).map(guide => <article key={guide.file} className="iron-card p-5 flex flex-col gap-3">
-          <h3 className="font-display text-xl">{guide.title}</h3>
-          {guide.description && <p className="text-sm">{guide.description}</p>}
-          <ul aria-label="Tags" className="flex flex-wrap gap-2 text-xs">
-            {guide.tags.map(tag => <li key={tag} className="iron-surface px-2 py-1">{tag}</li>)}
-          </ul>
-          <div className="mt-auto flex items-center gap-4 flex-wrap">
-            <a className="iron-btn-primary px-3 py-2 text-sm" href={base + guide.file + '.pdf'} download aria-label={'Download ' + guide.title + ' as a PDF'}>Download PDF</a>
-            <a className="text-sm underline" href={base + guide.file + (guide.web ? '.html' : '.pdf')} aria-label={'Read ' + guide.title}>Read guide</a>
-          </div>
-        </article>)}
-      </div>
+    {sections.map(section => {
+      const { icon: SectionIcon, tone } = sectionStyles[section];
+      const items = matches.filter(guide => guide.section === section);
+      return <section key={section} aria-label={section} data-tone={tone} className="resource-panel space-y-4 p-4 sm:p-5">
+        <header className="flex items-center gap-3">
+          <span className="resource-icon"><SectionIcon size={22} aria-hidden="true" /></span>
+          <h2 className="font-display text-2xl">{section}</h2>
+          <span className="ml-auto whitespace-nowrap text-xs">{items.length} {items.length === 1 ? 'guide' : 'guides'}</span>
+        </header>
+        <div className="grid gap-3 lg:grid-cols-2">
+          {items.map(guide => {
+            const Icon = guideIcons[guide.file];
+            return <article key={guide.file} className="iron-card p-4 flex flex-col gap-3">
+              <div className="flex items-start gap-3">
+                <span className="resource-icon resource-icon-small"><Icon size={18} aria-hidden="true" /></span>
+                <div>
+                  <h3 className="font-display text-lg">{guide.title}</h3>
+                  {guide.description && <p className="mt-1 text-sm">{guide.description}</p>}
+                </div>
+              </div>
+              <ul aria-label="Tags" className="flex flex-wrap gap-2 text-xs">
+                {guide.tags.map(tag => <li key={tag} className="iron-surface px-2 py-1">{tag}</li>)}
+              </ul>
+              <div className="mt-auto flex items-center gap-4 flex-wrap">
+                <a className="iron-btn-primary inline-flex items-center gap-2 px-3 py-2 text-sm" href={base + guide.file + '.pdf'} download aria-label={'Download ' + guide.title + ' as a PDF'}><Download size={15} aria-hidden="true" />Download PDF</a>
+                <a className="text-sm underline" href={base + guide.file + (guide.web ? '.html' : '.pdf')} aria-label={'Read ' + guide.title}>Read guide</a>
+              </div>
+            </article>;
+          })}
+        </div>
     {section === 'Football and matchdays' && (
 
       <section className="iron-surface p-5 sm:p-6 space-y-4">
@@ -133,10 +176,10 @@ export function InformationLibrary() {
 
       </section>
     )}
-    </section>)}
+    </section>;})}
     <aside className="iron-surface p-4 text-sm"><strong>Worried about withdrawal?</strong> If you may be dependent on alcohol, get medical advice before stopping suddenly. Call 999 for a seizure, hallucinations or severe shaking during withdrawal. <a className="underline" href="https://www.nhs.uk/live-well/alcohol-advice/alcohol-support/">NHS alcohol support</a></aside>
-    <section aria-labelledby="charities-title" className="space-y-3">
-      <h2 id="charities-title" className="font-display text-2xl">UK charities and support</h2>
+    <section aria-labelledby="charities-title" data-tone="green" className="resource-panel space-y-3 p-4 sm:p-5">
+      <h2 id="charities-title" className="font-display text-2xl flex items-center gap-3"><span className="resource-icon"><HeartHandshake size={22} aria-hidden="true" /></span>UK charities and support</h2>
       <p className="text-sm">Find help for yourself or someone close to you. If you choose to give, each donation link takes you to the charity or its fundraising provider.</p>
       <div className="grid gap-4 md:grid-cols-3">
         {charities.map(charity => <article key={charity.name} className="iron-card p-5 flex flex-col gap-3">

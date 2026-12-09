@@ -456,3 +456,26 @@ html.night-shift {
 }
 .clearspace-workspace-nav a:hover { background: var(--brand-claret-tint); }
 [id^="clearspace-"] { scroll-margin-top: 6rem; }
+
+.resource-panel {
+  --resource-accent: #8c354c;
+  border: 1px solid color-mix(in srgb, var(--resource-accent) 32%, var(--border-subtle));
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--resource-accent) 8%, var(--bg-canvas));
+}
+.resource-panel[data-tone="gold"] { --resource-accent: #a27124; }
+.resource-panel[data-tone="blue"] { --resource-accent: #477590; }
+.resource-panel[data-tone="rose"] { --resource-accent: #a65d70; }
+.resource-panel[data-tone="slate"] { --resource-accent: #626b83; }
+.resource-panel[data-tone="green"] { --resource-accent: #477761; }
+.resource-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: .7rem;
+  background: color-mix(in srgb, var(--resource-accent) 14%, var(--bg-canvas));
+  color: var(--text-primary);
+}
+.resource-icon-small { width: 2.15rem; height: 2.15rem; }
