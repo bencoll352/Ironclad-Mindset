@@ -44,6 +44,7 @@ import { MoveTheIronModule } from './modules/MoveTheIronModule';
 import { TheCornermanModule } from './modules/TheCornermanModule';
 import { TheForgeModule } from './modules/TheForgeModule';
 import { TheLockerRoomModule } from './modules/TheLockerRoomModule';
+import { InformationLibrary } from './modules/InformationLibrary';
 import { ThePlaybooksModule } from './modules/ThePlaybooksModule';
 import {
   requestCornermanCompanion,
@@ -98,21 +99,21 @@ const NAV_ITEMS: NavItem[] = [
     id: 'forge',
     label: 'The Forge',
     shortLabel: 'Forge',
-    subtitle: 'Analytics & multi-track goals',
+    subtitle: 'Your progress and goals',
     icon: Hammer,
   },
   {
     id: 'cornerman',
     label: 'Pippa',
     shortLabel: 'Pippa',
-    subtitle: '24/7 UK voice coach',
+    subtitle: 'Talk things through',
     icon: PippaIcon,
   },
   {
     id: 'move',
     label: 'Move the Iron',
     shortLabel: 'Move',
-    subtitle: '20m shift cortisol reset',
+    subtitle: 'Movement and stretching',
     icon: Dumbbell,
   },
   {
@@ -123,10 +124,14 @@ const NAV_ITEMS: NavItem[] = [
     icon: Utensils,
   },
   {
+    id: 'library', label: 'Information library', shortLabel: 'Library',
+    subtitle: 'Read or download a guide', icon: BookOpen,
+  },
+  {
     id: 'playbooks',
     label: 'Playbooks',
     shortLabel: 'Playbooks',
-    subtitle: '6 guides, HALT & PDFs',
+    subtitle: 'Practical recovery guides',
     icon: BookOpen,
   },
   {
@@ -145,9 +150,9 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     id: 'workplaces',
-    label: 'For Workplaces (B2B)',
+    label: 'For Workplaces',
     shortLabel: 'Workplaces',
-    subtitle: 'ROI calculator & charter',
+    subtitle: 'Tools for employers',
     icon: Briefcase,
     dividerBefore: true,
   },
@@ -883,6 +888,7 @@ export function App() {
                   )}
                   <button
                     id={`nav-desktop-${item.id}`}
+                    aria-label={item.label}
                     type="button"
                     onClick={() => setActiveModule(item.id)}
                     aria-current={active ? 'page' : undefined}
@@ -937,7 +943,7 @@ export function App() {
         </aside>
 
         {/* Main Content Area */}
-        <main className="flex-1 p-3 sm:p-6 overflow-x-hidden bg-white">
+        <main className="iron-workspace flex-1 p-3 sm:p-6 overflow-x-hidden bg-white">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeModule}
@@ -1017,6 +1023,7 @@ export function App() {
                 />
               )}
 
+              {activeModule === 'library' && <InformationLibrary />}
               {activeModule === 'playbooks' && (
                 <ThePlaybooksModule
                   cbtEntries={cbtEntries}

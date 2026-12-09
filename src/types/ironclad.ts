@@ -8,6 +8,7 @@ export type ModuleId =
   | 'cornerman'
   | 'move'
   | 'fuel'
+  | 'library'
   | 'playbooks'
   | 'lifelines'
   | 'locker'

@@ -334,3 +334,82 @@ input[type="range"].iron-slider::-webkit-slider-thumb {
     display: none !important;
   }
 }
+
+/* Shared workspace and Forge overview */
+:root {
+  --workspace-bg: #f5f5f2;
+  --workspace-panel: #fff;
+  --border-subtle: #deded9;
+  --radius-card: 12px;
+  --radius-control: 8px;
+}
+html.night-shift {
+  --workspace-bg: #121518;
+  --workspace-panel: #1e2328;
+}
+.iron-workspace {
+  background: var(--workspace-bg);
+}
+.iron-workspace .font-display {
+  font-family: Inter, "Segoe UI", sans-serif;
+  letter-spacing: -.025em;
+  line-height: 1.24;
+  font-weight: 650;
+}
+.iron-workspace .font-mono-metric {
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.iron-card {
+  box-shadow: 0 2px 4px rgb(33 27 29 / 3%);
+}
+.forge-overview h1 {
+  font-size: clamp(2rem, 4vw, 2.875rem);
+  margin-block: .25rem;
+}
+.forge-metrics > div {
+  min-width: 0;
+  background: var(--workspace-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+.forge-metrics > div:first-child {
+  background: var(--brand-claret-tint);
+  border-color: color-mix(in srgb, var(--brand-claret) 28%, var(--workspace-panel));
+}
+#current-streak-value {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.15;
+  margin-block: .5rem;
+}
+#iron-milestones-section {
+  background: var(--workspace-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1rem;
+}
+#daily-dashboard-milestones button {
+  border-radius: 6px;
+  padding-inline: .125rem;
+}
+#daily-dashboard-milestones [data-milestone-status="next"] {
+  background: var(--brand-claret-tint);
+  color: var(--text-primary);
+  border-color: var(--brand-claret);
+  box-shadow: none;
+}
+@media (min-width: 1024px) {
+  .iron-workspace { padding: 2rem clamp(1.5rem, 3vw, 3rem); }
+  aside[aria-label="Primary navigation"] { flex-shrink: 0; }
+  aside[aria-label="Primary navigation"] button[aria-current="page"] {
+    background: var(--brand-claret-tint);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+  }
+  aside[aria-label="Primary navigation"] button[aria-current="page"] :is(svg, div) {
+    color: inherit;
+  }
+}

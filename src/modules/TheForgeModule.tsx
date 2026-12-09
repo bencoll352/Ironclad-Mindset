@@ -18,7 +18,7 @@ import {
   Plus,
   RotateCcw,
   Shield,
-  Sparkles,
+
   Star,
   Target,
   Trash2,
@@ -430,18 +430,18 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
       {/* ================================================================= */}
       <section
         aria-label="Daily sobriety summary"
-        className="iron-card p-5 sm:p-6 space-y-5"
+        className="forge-overview space-y-5"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-5">
           <div>
             <span className="text-xs font-semibold text-[#7A263A]">
-              Daily dashboard
+              {new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}
             </span>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#121518] mt-0.5">
               The Forge
             </h1>
             <p className="text-sm text-[#475569] mt-0.5">
-              One day, one shift, and one meal at a time.
+              Your check-ins, milestones and savings in one place.
             </p>
           </div>
 
@@ -456,8 +456,8 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
               }}
               className="iron-btn-primary py-2.5 px-4 text-sm flex items-center gap-2 cursor-pointer"
             >
-              <Sparkles className="w-4 h-4" />
-              Log +1 alcohol-free day
+              <Plus className="w-4 h-4" />
+              Log an alcohol-free day
             </button>
 
             <button
@@ -480,10 +480,10 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
         </div>
 
         {/* 3 Core Metrics: Current Streak, Next Milestone, Total Money Protected & Savings Goal */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="forge-metrics grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="iron-surface p-4">
             <div className="text-xs font-medium text-[#475569]">
-              Primary alcohol-free streak
+              Alcohol-free streak
             </div>
             <div
               id="current-streak-value"
@@ -538,7 +538,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
           {/* Combined Money Protected + Tangible Savings Goal Tracker */}
           <div className="iron-surface p-4 space-y-2.5">
             <div className="flex items-center justify-between text-xs font-medium text-[#475569]">
-              <span>Total Money Protected (£)</span>
+              <span>Estimated savings</span>
               <span>
                 {commitments.filter((t) => t.enabled).length} active{' '}
                 {commitments.filter((t) => t.enabled).length === 1 ? 'track' : 'tracks'}
@@ -640,7 +640,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
               onClick={() => setIsMilestonesModalOpen(true)}
               className="iron-btn-ghost py-1 px-2.5 text-xs font-medium text-[#0284C7] cursor-pointer"
             >
-              View full badge details
+              View milestones
             </button>
           </div>
 
@@ -705,10 +705,10 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
           <div>
             <h2 className="font-display text-xl font-bold text-[#121518] flex items-center gap-2">
               <Activity className="w-4 h-4 text-[#7A263A]" />
-              Multi-Track Commitments
+              Your commitments
             </h2>
             <p className="text-xs text-[#475569]">
-              Stack the tracks you are protecting right now — alcohol, substances, nicotine, gambling, or a personal habit.
+              Choose the habits you want to track.
             </p>
           </div>
           <div className="text-xs font-mono-metric font-semibold text-[#7A263A]">
