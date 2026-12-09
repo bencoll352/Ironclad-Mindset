@@ -106,11 +106,18 @@ const NAV_ITEMS: NavItem[] = [
     icon: Hammer,
   },
   {
-    id: 'cornerman',
-    label: 'Clearspace',
-    shortLabel: 'Clearspace',
-    subtitle: 'Talk things through',
+    id: 'personal',
+    label: 'Personal Agent',
+    shortLabel: 'Personal',
+    subtitle: 'Planning and everyday decisions',
     icon: PippaIcon,
+  },
+  {
+    id: 'business',
+    label: 'Business Agent',
+    shortLabel: 'Business',
+    subtitle: 'Client work and business decisions',
+    icon: Briefcase,
   },
   {
     id: 'move',
@@ -314,7 +321,7 @@ export function App() {
   );
 
   const [preparedRequest, setPreparedRequest] = useState<{ mode: AgentMode; text: string } | null>(null);
-  const [agentMode, setAgentMode] = useState<AgentMode | undefined>('personal');
+  const agentMode = activeModule === 'personal' || activeModule === 'business' ? activeModule : undefined;
   const [agentMessages, setAgentMessages] = useState<Record<AgentMode, ChatMessage[]>>({
     personal: [], business: [],
   });
@@ -505,7 +512,6 @@ export function App() {
   };
 
   const handleEscalateToCornerman = async (promptText: string) => {
-    setAgentMode(undefined);
     setActiveModule('cornerman');
     const userMsg: ChatMessage = {
       id: `msg-u-${Date.now()}`,
@@ -946,7 +952,7 @@ export function App() {
                   <div className="flex flex-wrap gap-2">
                     {(['personal', 'business'] as const).map(mode => (
                       <button key={mode} type="button" className="iron-btn-secondary px-3 py-2 text-sm"
-                        onClick={() => { setAgentMode(mode); setActiveModule('cornerman'); }}>
+                        onClick={() => setActiveModule(mode)}>
                         {mode === 'personal' ? 'Personal agent' : 'Business agent'}
                       </button>
                     ))}
@@ -980,10 +986,10 @@ export function App() {
                 />
               )}
 
-              {activeModule === 'cornerman' && (
+              {(agentMode || activeModule === 'cornerman') && (
                 <div className="space-y-5">
-                {agentMode ? <ClearspaceWorkspaceHeader mode={agentMode} onMode={setAgentMode} /> : (
-                  <button type="button" onClick={() => setAgentMode('personal')} className="iron-btn-secondary px-3 py-2 text-sm">Open Clearspace agents</button>
+                {agentMode ? <ClearspaceWorkspaceHeader mode={agentMode} onMode={setActiveModule} /> : (
+                  <button type="button" onClick={() => setActiveModule('personal')} className="iron-btn-secondary px-3 py-2 text-sm">Open Clearspace agents</button>
                 )}
                 {agentMode && <ClearspaceWorkflows key={'workflows-' + agentMode} mode={agentMode}
                   onPrepare={text => setPreparedRequest({ mode: agentMode, text })} />}

@@ -6,6 +6,8 @@ import {
 export type ModuleId =
   | 'forge'
   | 'cornerman'
+  | 'personal'
+  | 'business'
   | 'move'
   | 'fuel'
   | 'library'
