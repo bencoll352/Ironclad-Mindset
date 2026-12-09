@@ -21,6 +21,7 @@ import {
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PippaIcon } from '../components/PippaIcon';
 import {
+  AgentMode,
   buildFridgeCompanionRecipe,
   CornermanActionId,
   requestCornermanCompanion,
@@ -31,6 +32,7 @@ import {
   fetchVoiceboxProfiles,
   getNeuralModelStatus,
   isSpeechRecognitionSupported,
+  prepareLocalUkRecognition,
   isSpeechSynthesisSupported,
   KOKORO_UK_FEMALE_VOICES,
   KokoroUkVoiceId,
@@ -55,6 +57,8 @@ import {
 import { ChatMessage, IntegrationConfig } from '../types/ironclad';
 
 interface TheCornermanModuleProps {
+  agentMode?: AgentMode;
+  preparedRequest?: { text: string };
   streakDays: number;
   config: IntegrationConfig;
   messages: ChatMessage[];
@@ -91,6 +95,8 @@ const ACTION_BUTTON_LABELS: Record<CornermanActionId, string> = {
 };
 
 export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
+  agentMode,
+  preparedRequest,
   streakDays,
   config,
   messages,
@@ -103,6 +109,8 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
   onOpenRecipeCitation,
   forceProviderUnavailable = false,
 }) => {
+  const localRecognition = useRef(false);
+  const [preparingSpeech, setPreparingSpeech] = useState(false);
   const [input, setInput] = useState<string>('');
   const [fridgeIngredients, setFridgeIngredients] = useState<string>(
     'Eggs, Cavolo Nero, Tinned Cannellini Beans'
@@ -204,7 +212,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
       updateVoicePrefs({ voiceboxProfileId: profiles[0].id });
     } else if (profiles.length === 0) {
       setVoiceNotice(
-        `Could not reach Voicebox at ${urlOverride || voicePrefs.voiceboxUrl}. Start Voicebox locally or use Companion's built-in Neural UK voice.`
+        `Could not reach Voicebox at ${urlOverride || voicePrefs.voiceboxUrl}. Start Voicebox locally or use Clearspace's built-in Neural UK voice.`
       );
     } else {
       setVoiceNotice(null);
@@ -231,37 +239,46 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
       return;
     }
 
+    let interimText = '';
+    const submitSpeech = () => {
+      if (!isLiveCallRef.current || recognizerRef.current !== controller) return false;
+      const text = [pendingUtteranceRef.current, interimText].filter(Boolean).join(' ').trim();
+      if (!text) return false;
+      clearSilenceTimer();
+      pendingUtteranceRef.current = '';
+      interimText = '';
+      setLiveTranscript('');
+      recognizerRef.current = null;
+      controller?.stop();
+      setIsListening(false);
+      void sendPromptRef.current(text, false, true);
+      return true;
+    };
+
     const controller = createUkSpeechRecognizer({
       continuous: true,
+      processLocally: localRecognition.current,
       onStart: () => {
         setIsListening(true);
         setVoiceNotice(null);
       },
       onInterim: (interim) => {
         if (isSpeakingRef.current) return;
-        const combined = `${pendingUtteranceRef.current} ${interim}`.trim();
-        setLiveTranscript(combined);
+        interimText = interim.trim();
+        setLiveTranscript([pendingUtteranceRef.current, interimText].filter(Boolean).join(' '));
+        clearSilenceTimer();
+        silenceTimerRef.current = window.setTimeout(submitSpeech, 2200);
       },
       onFinal: (finalChunk) => {
         if (isSpeakingRef.current) return;
-        pendingUtteranceRef.current = `${pendingUtteranceRef.current} ${finalChunk}`.trim();
+        interimText = '';
+        pendingUtteranceRef.current = [pendingUtteranceRef.current, finalChunk.trim()].filter(Boolean).join(' ');
         setLiveTranscript(pendingUtteranceRef.current);
-
         clearSilenceTimer();
-        silenceTimerRef.current = window.setTimeout(() => {
-          const toSend = pendingUtteranceRef.current.trim();
-          if (toSend && isLiveCallRef.current) {
-            pendingUtteranceRef.current = '';
-            setLiveTranscript('');
-            recognizerRef.current?.stop();
-            recognizerRef.current = null;
-            setIsListening(false);
-            void sendPromptRef.current(toSend, false, true);
-          }
-        }, 1450);
+        silenceTimerRef.current = window.setTimeout(submitSpeech, 1450);
       },
       onEnd: () => {
-        if (recognizerRef.current !== controller) return;
+        if (recognizerRef.current !== controller || submitSpeech()) return;
         recognizerRef.current = null;
         setIsListening(false);
         if (isLiveCallRef.current && !isSpeakingRef.current && !isThinkingRef.current) {
@@ -390,6 +407,9 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
     }
   };
 
+  const currentModeRef = useRef(agentMode);
+  currentModeRef.current = agentMode;
+
   const sendPrompt = async (
     promptText: string,
     isFridge = false,
@@ -398,7 +418,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
     if (!promptText.trim() || isThinkingRef.current) return;
 
     const userText = isFridge
-      ? `Companion, build me a 15-minute meal using these 3 fridge ingredients: ${promptText}`
+      ? `Clearspace, build me a 15-minute meal using these 3 fridge ingredients: ${promptText}`
       : promptText.trim();
 
     const userMsg: ChatMessage = {
@@ -447,11 +467,18 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
 
     const result = await requestCornermanCompanion({
       messages: boundedTurns,
+      agentMode,
       streakDays,
       supabaseUrl: config.supabaseUrl,
       supabaseAnonKey: config.supabaseAnonKey,
       forceProviderUnavailable,
     });
+
+    if (currentModeRef.current !== agentMode) {
+      setIsThinking(false);
+      isThinkingRef.current = false;
+      return;
+    }
 
     if (result.statusNotice) {
       setProviderNotice(result.statusNotice);
@@ -507,7 +534,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
 
     if (!sttSupported) {
       setVoiceNotice(
-        'Real-time microphone listening requires Chrome, Edge, or Safari over HTTPS. You can still type and hear Companion speak in UK English.'
+        'Real-time microphone listening requires Chrome, Edge, or Safari over HTTPS. You can still type and hear Clearspace speak in UK English.'
       );
       return;
     }
@@ -524,14 +551,43 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
     startLiveRecognizer();
   };
 
+  useEffect(() => {
+    isLiveCallRef.current = false;
+    const recognizer = recognizerRef.current;
+    recognizerRef.current = null;
+    recognizer?.abort();
+    dictateRecognizerRef.current?.abort();
+    dictateRecognizerRef.current = null;
+    clearSilenceTimer();
+    pendingUtteranceRef.current = '';
+    stopUkSpeech();
+    isSpeakingRef.current = false;
+    setIsLiveCallActive(false);
+    setIsListening(false);
+    setIsDictating(false);
+    setIsSpeaking(false);
+    setSpeakingMessageId(null);
+    setLiveTranscript('');
+    setInput('');
+    setVoiceNotice(null);
+    setProviderNotice(null);
+  }, [agentMode]);
+
+  useEffect(() => {
+    if (!preparedRequest) return;
+    setInput(preparedRequest.text);
+    document.getElementById('cornerman-chat-input')?.focus();
+  }, [preparedRequest]);
+
   const handleCommitLiveUtteranceNow = () => {
-    const text = (pendingUtteranceRef.current || liveTranscript).trim();
+    const text = liveTranscript.trim();
     if (!text) return;
     clearSilenceTimer();
     pendingUtteranceRef.current = '';
     setLiveTranscript('');
-    recognizerRef.current?.stop();
+    const recognizer = recognizerRef.current;
     recognizerRef.current = null;
+    recognizer?.stop();
     setIsListening(false);
     void sendPrompt(text, false, true);
   };
@@ -561,6 +617,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
 
     const controller = createUkSpeechRecognizer({
       continuous: false,
+      processLocally: localRecognition.current,
       onStart: () => setIsDictating(true),
       onInterim: (interim) => {
         setInput(`${committed}${interim}`.trim());
@@ -625,7 +682,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      {/* Left Column: Companion Overview, Human Neural Voice Controls, Built-in Tools, Fridge Generator */}
+      {/* Left Column: Clearspace Overview, Human Neural Voice Controls, Built-in Tools, Fridge Generator */}
       <div className="lg:col-span-4 space-y-5">
         <section className="iron-card p-5 space-y-4">
           <div className="flex items-center justify-between gap-3">
@@ -640,7 +697,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                   24/7 UK voice &amp; recovery coach
                 </span>
                 <h1 className="font-display text-xl font-bold text-[#121518]">
-                  Companion
+                  Clearspace
                 </h1>
               </div>
             </div>
@@ -658,7 +715,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
           </div>
 
           <p className="text-xs text-[#334155] leading-relaxed">
-            Have a real back-and-forth voice chat with <strong>Companion</strong> in human UK English—built for alcohol, drugs, smoking/vaping, gambling urges, and rough shifts.
+            {agentMode === 'business' ? 'Work through strategy, sales, operations and decisions by text or voice.' : agentMode === 'personal' ? 'Think through everyday decisions, goals and difficult conversations by text or voice.' : 'Talk through a difficult moment with Ironclad’s recovery tools.'}
           </p>
 
           {/* Primary Real-Time Voice Call Trigger */}
@@ -929,19 +986,24 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                 onClick={() =>
                   speakMessage(
                     'voice-preview',
-                    "Alright mate, I'm Companion. Take a slow breath—we'll sort this together, one step at a time."
+                    "Alright mate, I'm Clearspace. Take a slow breath—we'll sort this together, one step at a time."
                   )
                 }
                 className="iron-btn-secondary w-full py-1.5 px-3 text-xs flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Volume2 className="w-3.5 h-3.5 text-[#7A263A]" />
-                Test Companion’s UK voice
+                Test Clearspace’s UK voice
               </button>
             </div>
           )}
 
-          {/* Always-Available Independent Tools */}
-          <div className="pt-3 border-t border-[#E2E8F0] space-y-2">
+          {agentMode && <button type="button" disabled={preparingSpeech} className="iron-btn-secondary px-3 py-2 text-sm" onClick={async () => {
+            setPreparingSpeech(true);
+            localRecognition.current = await prepareLocalUkRecognition(true);
+            setPreparingSpeech(false);
+            setVoiceNotice(localRecognition.current ? "On-device speech is ready. Start a voice call to use it." : "On-device English speech is unavailable in this browser. You can use text or try browser voice again.");
+          }}>{preparingSpeech ? "Preparing speech…" : "Enable on-device speech"}</button>}
+          {!agentMode && <div className="pt-3 border-t border-[#E2E8F0] space-y-2">
             <div className="text-xs font-semibold text-[#121518]">
               Immediate built-in tools (always available offline)
             </div>
@@ -973,11 +1035,11 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                 </button>
               </div>
             </div>
-          </div>
+          </div>}
         </section>
 
         {/* 3-Ingredient Fridge Recipe Generator */}
-        <section className="iron-surface p-5 space-y-3">
+        {!agentMode && <section className="iron-surface p-5 space-y-3">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#7A263A]">
             <ChefHat className="w-4 h-4" /> 3-ingredient fridge meal generator
           </div>
@@ -1009,12 +1071,12 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
               Build 12-minute recipe
             </button>
           </form>
-        </section>
+        </section>}
       </div>
 
       {/* Right Column: Live Voice & Conversation Thread */}
       <section
-        aria-label="Companion conversation"
+        aria-label="Clearspace conversation"
         className="lg:col-span-8 iron-card flex flex-col h-[700px] overflow-hidden"
       >
         {/* Top Bar: Quick Prompts & Start Over */}
@@ -1098,13 +1160,16 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-semibold text-[#121518]">
                     {isSpeaking
-                      ? 'Companion is speaking…'
+                      ? 'Clearspace is speaking…'
                       : isThinking
-                        ? 'Companion is thinking…'
+                        ? 'Clearspace is thinking…'
                         : isListening
-                          ? 'Listening live — speak naturally, Companion will reply'
+                          ? 'Listening for speech. Your words will appear here.'
                           : 'Microphone paused'}
                   </div>
+                  {isListening && !liveTranscript && (
+                    <p className="text-xs text-[#475569]">Waiting for words from your microphone.</p>
+                  )}
                   {liveTranscript && (
                     <div className="text-xs text-[#0284C7] truncate font-medium">
                       “{liveTranscript}”
@@ -1169,7 +1234,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {QUICK_ACTION_CHIPS.map((chip, idx) => (
+            {(agentMode === 'business' ? ['Help me prioritise this week', 'Challenge my business idea', 'Prepare for a client meeting'] : agentMode === 'personal' ? ['Help me plan my week', 'Think through a difficult decision', 'Prepare for a conversation'] : QUICK_ACTION_CHIPS).map((chip, idx) => (
               <button
                 key={idx}
                 type="button"
@@ -1212,7 +1277,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                       }`}
                     >
                       {isBot && <PippaIcon className="w-3.5 h-3.5" />}
-                      {isBot ? 'Companion' : 'You'}
+                      {isBot ? 'Clearspace' : 'You'}
                     </span>
 
                     <div className="flex items-center gap-2">
@@ -1232,7 +1297,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                           aria-label={
                             isThisMsgSpeaking
                               ? 'Stop speaking message'
-                              : 'Listen to Companion in UK English'
+                              : 'Listen to Clearspace in UK English'
                           }
                         >
                           {isThisMsgSpeaking ? (
@@ -1321,7 +1386,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
               className="flex items-center gap-2 text-xs text-[#334155] p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] w-fit"
             >
               <PippaIcon className="w-4 h-4 text-[#7A263A] animate-pulse" />
-              Companion is thinking...
+              Clearspace is thinking...
             </div>
           )}
           <div ref={chatBottomRef} />
@@ -1341,7 +1406,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                 ? 'bg-[#DC2626] text-white border-[#DC2626] animate-pulse'
                 : 'bg-white hover:bg-[#F1F5F9] text-[#7A263A] border-[#CBD5E1]'
             }`}
-            aria-label={isDictating ? 'Stop voice dictation' : 'Speak a message to Companion'}
+            aria-label={isDictating ? 'Stop voice dictation' : 'Speak a message to Clearspace'}
             title={isDictating ? 'Stop speaking' : 'Speak message (UK English)'}
           >
             {isDictating ? (
@@ -1352,7 +1417,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
           </button>
 
           <label htmlFor="cornerman-chat-input" className="sr-only">
-            Message Companion
+            Message Clearspace
           </label>
           <input
             id="cornerman-chat-input"
@@ -1362,7 +1427,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
             placeholder={
               isDictating
                 ? 'Listening in UK English… speak now'
-                : 'Talk or type to Companion (e.g., "Just clocked off a rough shift, feeling tempted")...'
+                : 'What would you like to work through?'
             }
             className="flex-1 px-4 py-2.5 rounded-xl bg-white border border-[#CBD5E1] text-xs sm:text-sm text-[#121518]"
           />

@@ -676,7 +676,25 @@ export interface SpeechRecognitionLike {
   abort: () => void;
 }
 
-type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
+type SpeechRecognitionCtor = {
+  new (): SpeechRecognitionLike & { processLocally?: boolean };
+  available?: (options: { langs: string[]; processLocally: boolean }) => Promise<string>;
+  install?: (options: { langs: string[]; processLocally: boolean }) => Promise<boolean>;
+};
+
+export async function prepareLocalUkRecognition(install = false): Promise<boolean> {
+  const recognizer = getSpeechRecognitionCtor();
+  const options = { langs: ['en-GB'], processLocally: true };
+  try {
+    const status = await recognizer?.available?.(options);
+    if (status === 'available') return true;
+    return install && status === 'downloadable'
+      ? (await recognizer?.install?.(options)) === true
+      : false;
+  } catch {
+    return false;
+  }
+}
 
 function getSpeechRecognitionCtor(): SpeechRecognitionCtor | null {
   if (typeof window === 'undefined') return null;
@@ -969,6 +987,7 @@ export interface UkRecognizerController {
 }
 
 export interface CreateUkRecognizerOptions {
+  processLocally?: boolean;
   continuous?: boolean;
   onStart?: () => void;
   onInterim?: (transcript: string) => void;
@@ -984,6 +1003,7 @@ export function createUkSpeechRecognizer(
   if (!Ctor) return null;
 
   const recognition = new Ctor();
+  if (options.processLocally) recognition.processLocally = true;
   recognition.lang = 'en-GB';
   recognition.continuous = options.continuous ?? true;
   recognition.interimResults = true;
@@ -1026,7 +1046,7 @@ export function createUkSpeechRecognizer(
       'service-not-allowed':
         'Speech recognition is disabled in this browser context. Try Chrome, Edge, or Safari over HTTPS.',
       network:
-        'Browser speech recognition needs an active connection to transcribe your voice.',
+        'The browser’s speech service could not connect. Try enabling on-device speech below.',
       'audio-capture': 'No working microphone was found on this device.',
     };
     options.onError?.(

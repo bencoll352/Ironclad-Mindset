@@ -1,3 +1,6 @@
+import { ClearspaceWorkflows } from './modules/ClearspaceWorkflows';
+import { ClearspacePlan } from './modules/ClearspacePlan';
+import type { AgentMode } from './services/cornermanEngine';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   BookOpen,
@@ -102,8 +105,8 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     id: 'cornerman',
-    label: 'Companion',
-    shortLabel: 'Companion',
+    label: 'Clearspace',
+    shortLabel: 'Clearspace',
     subtitle: 'Talk things through',
     icon: PippaIcon,
   },
@@ -199,7 +202,7 @@ function createInitialCornermanMessages(): ChatMessage[] {
       id: 'welcome-msg',
       sender: 'cornerman',
       timestamp: 'Ready 24/7',
-      text: "I'm the Ironclad Companion. You can talk with me about a craving, a difficult day or a change you're trying to make.\n\nYou can type or start a voice call. What's on your mind?",
+      text: "I'm Clearspace. You can talk with me about a craving, a difficult day or a change you're trying to make.\n\nYou can type or start a voice call. What's on your mind?",
       citations: validateSourceIds([
         'playbook-1#section-0',
         'playbook-2#section-0',
@@ -307,6 +310,12 @@ export function App() {
   const [messages, setMessages] = useState<ChatMessage[]>(() =>
     createInitialCornermanMessages()
   );
+
+  const [preparedRequest, setPreparedRequest] = useState<{ mode: AgentMode; text: string } | null>(null);
+  const [agentMode, setAgentMode] = useState<AgentMode | undefined>('personal');
+  const [agentMessages, setAgentMessages] = useState<Record<AgentMode, ChatMessage[]>>({
+    personal: [], business: [],
+  });
 
   const [shoppingList, setShoppingList] = useState<ShoppingIngredient[]>(() =>
     loadPersisted('shopping_list', DEFAULT_SHOPPING_LIST)
@@ -494,6 +503,7 @@ export function App() {
   };
 
   const handleEscalateToCornerman = async (promptText: string) => {
+    setAgentMode(undefined);
     setActiveModule('cornerman');
     const userMsg: ChatMessage = {
       id: `msg-u-${Date.now()}`,
@@ -926,6 +936,23 @@ export function App() {
               transition={{ duration: 0.14 }}
             >
               {activeModule === 'forge' && (
+                <section aria-label="Clearspace agents" className="iron-card mb-5 flex flex-wrap items-center justify-between gap-3 p-4">
+                  <div>
+                    <h2 className="font-display text-lg">Clearspace agents</h2>
+                    <p className="text-sm">Choose an agent for life or work.</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {(['personal', 'business'] as const).map(mode => (
+                      <button key={mode} type="button" className="iron-btn-secondary px-3 py-2 text-sm"
+                        onClick={() => { setAgentMode(mode); setActiveModule('cornerman'); }}>
+                        {mode === 'personal' ? 'Personal agent' : 'Business agent'}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {activeModule === 'forge' && (
                 <TheForgeModule
                   streakDays={streakDays}
                   earnedBadges={earnedBadges}
@@ -952,12 +979,28 @@ export function App() {
               )}
 
               {activeModule === 'cornerman' && (
+                <div className="space-y-5">
+                <nav aria-label="Clearspace agents" className="flex flex-wrap gap-2">
+                  {(['personal', 'business'] as const).map(mode => <button key={mode} type="button"
+                    aria-pressed={agentMode === mode} onClick={() => setAgentMode(mode)}
+                    className={agentMode === mode ? 'iron-btn-primary px-4 py-2' : 'iron-btn-secondary px-4 py-2'}>
+                    {mode === 'personal' ? 'Personal agent' : 'Business agent'}
+                  </button>)}
+                </nav>
+                {agentMode && <ClearspaceWorkflows key={'workflows-' + agentMode} mode={agentMode}
+                  onPrepare={text => setPreparedRequest({ mode: agentMode, text })} />}
                 <TheCornermanModule
+                  preparedRequest={preparedRequest?.mode === agentMode ? preparedRequest ?? undefined : undefined}
+                  agentMode={agentMode}
                   streakDays={streakDays}
                   config={config}
-                  messages={messages}
-                  onAddMessage={handleAddCornermanMessage}
-                  onResetConversation={handleResetConversation}
+                  messages={agentMode ? agentMessages[agentMode] : messages}
+                  onAddMessage={agentMode ? message => setAgentMessages(previous => ({
+                    ...previous, [agentMode]: [...previous[agentMode], message],
+                  })) : handleAddCornermanMessage}
+                  onResetConversation={agentMode ? () => setAgentMessages(previous => ({
+                    ...previous, [agentMode]: [],
+                  })) : handleResetConversation}
                   onStartCravingReset={() => setIsSOSOpen(true)}
                   onOpenHaltWorksheet={() => {
                     setInitialOpenPlaybookId('playbook-4');
@@ -977,6 +1020,8 @@ export function App() {
                     setActiveModule('fuel');
                   }}
                 />
+                {agentMode && <ClearspacePlan key={agentMode} mode={agentMode} />}
+                </div>
               )}
 
               {activeModule === 'move' && (

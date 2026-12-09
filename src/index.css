@@ -413,3 +413,31 @@ html.night-shift {
     color: inherit;
   }
 }
+
+.clearspace-workflow-selected {
+  background: var(--brand-claret-tint);
+  border-color: var(--brand-claret);
+}
+.clearspace-workflow-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: .625rem;
+  background: var(--brand-claret);
+  color: white;
+}
+
+.clearspace-outcome {
+  min-height: 15.75rem;
+  background: color-mix(in srgb, var(--brand-claret-tint) 78%, var(--bg-canvas));
+}
+.clearspace-outcome[data-tone="1"] { background: color-mix(in srgb, var(--bg-surface-muted) 75%, var(--bg-canvas)); }
+.clearspace-outcome[data-tone="2"] { background: color-mix(in srgb, var(--brand-claret-tint) 38%, var(--bg-canvas)); }
+.clearspace-outcome[data-tone="3"] { background: var(--bg-surface); }
+.clearspace-outcome.clearspace-workflow-selected { outline: 1px solid var(--brand-claret); }
+.clearspace-outcome .clearspace-workflow-icon {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}

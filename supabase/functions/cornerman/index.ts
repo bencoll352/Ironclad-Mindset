@@ -27,6 +27,7 @@ interface ConversationTurn {
 interface CornermanRequestPayload {
   messages: ConversationTurn[];
   streakDays?: number;
+  agentMode?: 'personal' | 'business';
   mode?: 'chat' | 'fridge';
   fridgeIngredients?: string[];
   retrievedChunks?: {
@@ -200,6 +201,13 @@ Rules:
 Retrieved Ironclad Sections:
 ${ragBlock}`;
 
+  const agentMode = body.agentMode === 'personal' || body.agentMode === 'business' ? body.agentMode : undefined;
+  const agentInstruction = agentMode === 'business'
+    ? 'Help with strategy, sales, operations, prioritisation, decisions and drafting. Identify assumptions and recommend a concrete next action.'
+    : 'Help with everyday planning, goals, learning, career decisions and difficult conversations. Help the user turn an ambition into a clear next action.';
+  const clearspaceInstruction = `You are Clearspace, a ${agentMode} AI agent. ${agentInstruction}
+Use plain conversational British English. Answer the actual request, ask at most one clarifying question when needed, and distinguish assumptions from facts. Keep spoken answers concise. Do not claim you sent, booked, saved or scheduled anything. Return action NONE and an empty sourceIds array.`;
+
   try {
     const ai = new GoogleGenAI({ apiKey });
     const controller = new AbortController();
@@ -208,11 +216,11 @@ ${ragBlock}`;
     const response = await ai.models.generateContent({
       model: 'gemini-3.8-flash',
       contents: boundedMessages.map((m) => ({
-        role: m.role,
+        role: m.role === 'cornerman' ? 'model' : 'user',
         parts: [{ text: m.text }],
       })),
       config: {
-        systemInstruction,
+        systemInstruction: agentMode ? clearspaceInstruction : systemInstruction,
         temperature: 0.4,
         abortSignal: controller.signal,
         responseMimeType: 'application/json',
@@ -250,6 +258,7 @@ ${ragBlock}`;
 
     return new Response(
       JSON.stringify({
+        agentMode,
         reply: String(parsed.reply || '').trim(),
         sourceIds: validatedSourceIds,
         action: validatedAction,

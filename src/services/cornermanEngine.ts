@@ -964,7 +964,10 @@ export function buildFridgeCompanionRecipe(
  * Calls the server-side endpoint (Supabase Edge Function) if configured, or runs the
  * upgraded multi-turn built-in UK voice coach offline/locally with zero API keys needed.
  */
+export type AgentMode = 'personal' | 'business';
+
 export async function requestCornermanCompanion(options: {
+  agentMode?: AgentMode;
   messages: ConversationTurnInput[];
   streakDays: number;
   supabaseUrl?: string;
@@ -988,24 +991,35 @@ export async function requestCornermanCompanion(options: {
     return safety;
   }
 
+  const fallback = (status: 'offline' | 'builtin_fallback', notice: string) => {
+    if (!options.agentMode) return generateBuiltInCompanionResponse(bounded, status, notice);
+    return {
+      reply: options.agentMode === 'business'
+        ? "I can help structure this when the AI service is available. For now, use the plan below to capture the outcome, who owns the next action and when it is due."
+        : "I can talk this through when the AI service is available. For now, use the plan below to write down what you want to change and one step you can take.",
+      sourceIds: [],
+      citations: [],
+      providerStatus: status,
+      statusNotice: notice,
+    } satisfies StructuredCornermanResponse;
+  };
+
   // 2. Check offline state
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    return generateBuiltInCompanionResponse(
-      bounded,
+    return fallback(
       'offline',
       'You are currently offline. Companion built-in voice coach & tools are active.'
     );
   }
 
   if (options.forceProviderUnavailable) {
-    return generateBuiltInCompanionResponse(
-      bounded,
+    return fallback(
       'builtin_fallback',
       'Companion cloud AI service is currently unavailable — showing built-in companion guidance.'
     );
   }
 
-  const retrievedChunks = retrieveSupportingSections(bounded);
+  const retrievedChunks = options.agentMode ? [] : retrieveSupportingSections(bounded);
 
   // 3. Determine server-side endpoint URL (Supabase Edge Function if configured)
   const endpointUrl = options.supabaseUrl
@@ -1031,6 +1045,7 @@ export async function requestCornermanCompanion(options: {
         signal: controller.signal,
         body: JSON.stringify({
           messages: bounded,
+          agentMode: options.agentMode,
           streakDays: options.streakDays,
           retrievedChunks: retrievedChunks.map((c) => ({
             id: c.id,
@@ -1044,17 +1059,17 @@ export async function requestCornermanCompanion(options: {
 
       if (res.ok) {
         const data = await res.json();
-        return validateStructuredResponse(data, 'live');
+        if (!options.agentMode || data.agentMode === options.agentMode) {
+          return validateStructuredResponse(data, 'live');
+        }
       }
 
-      return generateBuiltInCompanionResponse(
-        bounded,
+      return fallback(
         'builtin_fallback',
         `Companion AI endpoint returned HTTP ${res.status} — using built-in interactive coach.`
       );
     } catch {
-      return generateBuiltInCompanionResponse(
-        bounded,
+      return fallback(
         'builtin_fallback',
         'Companion AI endpoint is unreachable — using built-in interactive coach.'
       );
@@ -1062,9 +1077,8 @@ export async function requestCornermanCompanion(options: {
   }
 
   // Built-in interactive UK coach active by default (no API key needed)
-  return generateBuiltInCompanionResponse(
-    bounded,
+  return fallback(
     'builtin_fallback',
-    'Built-in guidance is active.'
+    options.agentMode ? 'AI chat requires a configured Clearspace service. Your plan is available on this device.' : 'Built-in guidance is active.'
   );
 }
