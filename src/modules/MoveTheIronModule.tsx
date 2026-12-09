@@ -1,3 +1,4 @@
+import { GuideDownloadPanel } from './InformationLibrary';
 import {
   CheckCircle2,
   Clock,
@@ -185,6 +186,8 @@ export const MoveTheIronModule: React.FC<MoveTheIronModuleProps> = ({
           </button>
         </div>
       </section>
+
+      <GuideDownloadPanel section="Workout routines" />
 
       {completionBanner && (
         <div

@@ -1,3 +1,4 @@
+import { GuideDownloadPanel } from './InformationLibrary';
 import {
   Brain,
   CheckCircle2,
@@ -156,6 +157,8 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
           })}
         </div>
       </section>
+
+      <GuideDownloadPanel section="Nutrition and fuel" />
 
       {addedRecipeBanner && (
         <div

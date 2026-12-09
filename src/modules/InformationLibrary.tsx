@@ -3,7 +3,7 @@ import {
   Dumbbell, FlaskConical, HeartHandshake, Moon, Shield,
   Trophy, Users, Utensils, Wind, Zap,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 const STADIUM_AND_PUB_SWAPS = [
   {
@@ -48,6 +48,7 @@ const charities = [
 const sectionStyles = {
   'Recovery and habits': { icon: Brain, tone: 'claret' },
   'Nutrition and fuel': { icon: Utensils, tone: 'gold' },
+  'Workout routines': { icon: Dumbbell, tone: 'blue' },
   'Everyday wellbeing': { icon: Activity, tone: 'blue' },
   'Family and social life': { icon: Users, tone: 'rose' },
   'Workplace wellbeing': { icon: Briefcase, tone: 'slate' },
@@ -59,6 +60,9 @@ const guideIcons = {
   'ironclad-5': Utensils, 'ironclad-6': Moon, 'ironclad-7': Dumbbell, 'ironclad-8': Trophy,
   'ironclad-9': Users, 'ironclad-10': Briefcase, 'ironclad-11': ClipboardList,
   'ironclad-12': Zap, 'ironclad-13': Shield, 'ironclad-14': FlaskConical, 'ironclad-15': Dumbbell,
+  'ironclad-g1': Dumbbell, 'ironclad-g2': Dumbbell, 'ironclad-g3': Activity,
+  'ironclad-g4': Zap, 'ironclad-g5': Activity, 'ironclad-h1': Zap, 'ironclad-h2': Wind,
+  'ironclad-h3': Dumbbell, 'ironclad-h4': Activity, 'ironclad-h5': Moon,
   'asking-for-help': CircleHelp, 'difficult-moments': ClipboardList,
   'supporting-someone': HeartHandshake, 'mind-management': BookOpen,
 };
@@ -79,43 +83,52 @@ const guides: { file: keyof typeof guideIcons; title: string; section: keyof typ
   { file: 'ironclad-13', title: 'Vitamins A, C and D', section: 'Nutrition and fuel', tags: ['Vitamins', 'Mood', 'Immunity'], description: 'An overview of vitamins A, C and D, with food sources.' },
   { file: 'ironclad-14', title: 'Magnesium, Zinc and Iron', section: 'Nutrition and fuel', tags: ['Minerals', 'Magnesium', 'Zinc', 'Iron'], description: 'A guide to three minerals and the foods that provide them.' },
   { file: 'ironclad-15', title: 'Protein and Fuel Rebuilding Guide', section: 'Nutrition and fuel', tags: ['Protein', 'Meals', 'Nutrition'], description: 'Practical ways to plan meals with protein and fuel.' },
+  { file: 'ironclad-g1', title: 'Full-Body Machine Starter', section: 'Workout routines', tags: ['Gym', 'Machines', 'Strength'] },
+  { file: 'ironclad-g2', title: 'Upper-Body Push and Pull Strength', section: 'Workout routines', tags: ['Gym', 'Upper body', 'Strength'] },
+  { file: 'ironclad-g3', title: 'Lower-Body and Core Power', section: 'Workout routines', tags: ['Gym', 'Lower body', 'Core'] },
+  { file: 'ironclad-g4', title: '30-Minute Stress Burn Conditioning', section: 'Workout routines', tags: ['Gym', 'Conditioning', '30 minutes'] },
+  { file: 'ironclad-g5', title: 'Active Recovery and Incline Walk', section: 'Workout routines', tags: ['Gym', 'Walking', 'Active recovery'] },
+  { file: 'ironclad-h1', title: '20-Minute Craving Reset Circuit', section: 'Workout routines', tags: ['Home', 'Circuit', '20 minutes'] },
+  { file: 'ironclad-h2', title: 'Morning Clarity Flow', section: 'Workout routines', tags: ['Home', 'Morning', 'Mobility'] },
+  { file: 'ironclad-h3', title: 'Full-Body Strength Foundations', section: 'Workout routines', tags: ['Home', 'Full body', 'Strength'] },
+  { file: 'ironclad-h4', title: 'Low-Impact, Joint-Friendly Cardio', section: 'Workout routines', tags: ['Home', 'Low impact', 'Cardio'] },
+  { file: 'ironclad-h5', title: 'Evening Decompression and Core', section: 'Workout routines', tags: ['Home', 'Evening', 'Core'] },
   { file: 'asking-for-help', section: 'Recovery and habits', tags: ['Alcohol-free', 'Drug recovery'], web: true, title: 'Asking for help', description: 'What to say when you first contact a GP or a local alcohol or drug service.' },
   { file: 'difficult-moments', section: 'Recovery and habits', tags: ['Triggers', 'Worksheet'], web: true, title: 'My plan for a difficult moment', description: 'A one-page worksheet for spotting a trigger, choosing a next step and asking someone to stay in touch.' },
   { file: 'supporting-someone', section: 'Family and social life', tags: ['Family', 'Recovery support'], web: true, title: 'When someone you love is struggling', description: 'Ways to open a conversation, offer practical help and find support for yourself.' },
   { file: 'mind-management', section: 'Recovery and habits', tags: ['Alcohol-free', 'Habits'], title: 'The Mind Management Playbook', description: 'The original 14-page Ironclad manual on sobriety, impulse control, nutrition and resilience.' },
 ];
 
-export function InformationLibrary() {
-  const [query, setQuery] = useState('');
-  const search = query.trim().toLowerCase();
-  const matches = guides.filter(guide =>
-    [guide.title, guide.section, guide.description, ...guide.tags].join(' ').toLowerCase().includes(search)
-  );
-  const sections = (Object.keys(sectionStyles) as Array<keyof typeof sectionStyles>)
-    .filter(section => matches.some(guide => guide.section === section));
+type Guide = (typeof guides)[number];
+
+export function GuideDownloadPanel({
+  section,
+  items = guides.filter(guide => guide.section === section),
+  children,
+}: {
+  section: keyof typeof sectionStyles;
+  items?: Guide[];
+  children?: ReactNode;
+}) {
   const base = import.meta.env.BASE_URL + 'guides/';
-  return <section aria-labelledby="library-title" className="space-y-6">
-    <header>
-      <h1 id="library-title" className="font-display text-4xl">Guides and downloads</h1>
-      <p className="mt-2 text-sm">Read or download guides on recovery, everyday wellbeing, and supporting others.</p>
+  const groups = section === 'Workout routines'
+    ? ['Gym', 'Home'].map(setting => ({
+        label: setting + ' routines',
+        items: items.filter(guide => guide.tags.includes(setting)),
+      })).filter(group => group.items.length)
+    : [{ label: '', items }];
+  const { icon: SectionIcon, tone } = sectionStyles[section];
+  return <section aria-label={section} data-tone={tone} className="resource-panel space-y-4 p-4 sm:p-5">
+    <header className="flex items-center gap-3">
+      <span className="resource-icon"><SectionIcon size={22} aria-hidden="true" /></span>
+      <h2 className="font-display text-2xl">{section}</h2>
+      <span className="ml-auto whitespace-nowrap text-xs">{items.length} {items.length === 1 ? 'guide' : 'guides'}</span>
     </header>
-    <label className="block max-w-md text-sm font-medium">
-      Search guides or tags
-      <input type="search" value={query} onChange={event => setQuery(event.target.value)}
-        placeholder="Try sleep, family or gambling" className="iron-surface mt-2 block w-full px-3 py-2" />
-    </label>
-    {!matches.length && <p role="status">No guides match your search.</p>}
-    {sections.map(section => {
-      const { icon: SectionIcon, tone } = sectionStyles[section];
-      const items = matches.filter(guide => guide.section === section);
-      return <section key={section} aria-label={section} data-tone={tone} className="resource-panel space-y-4 p-4 sm:p-5">
-        <header className="flex items-center gap-3">
-          <span className="resource-icon"><SectionIcon size={22} aria-hidden="true" /></span>
-          <h2 className="font-display text-2xl">{section}</h2>
-          <span className="ml-auto whitespace-nowrap text-xs">{items.length} {items.length === 1 ? 'guide' : 'guides'}</span>
-        </header>
+    {groups.map(group => (
+      <div key={group.label} className="space-y-3">
+        {group.label && <h3 className="font-display text-lg">{group.label}</h3>}
         <div className="grid gap-3 lg:grid-cols-2">
-          {items.map(guide => {
+          {group.items.map(guide => {
             const Icon = guideIcons[guide.file];
             return <article key={guide.file} className="iron-card p-4 flex flex-col gap-3">
               <div className="flex items-start gap-3">
@@ -135,6 +148,34 @@ export function InformationLibrary() {
             </article>;
           })}
         </div>
+      </div>
+    ))}
+    {children}
+  </section>;
+}
+
+export function InformationLibrary() {
+  const [query, setQuery] = useState('');
+  const search = query.trim().toLowerCase();
+  const matches = guides.filter(guide =>
+    [guide.title, guide.section, guide.description, ...guide.tags].join(' ').toLowerCase().includes(search)
+  );
+  const sections = (Object.keys(sectionStyles) as Array<keyof typeof sectionStyles>)
+    .filter(section => matches.some(guide => guide.section === section));
+  return <section aria-labelledby="library-title" className="space-y-6">
+    <header>
+      <h1 id="library-title" className="font-display text-4xl">Guides and downloads</h1>
+      <p className="mt-2 text-sm">Read or download guides on recovery, everyday wellbeing, and supporting others.</p>
+    </header>
+    <label className="block max-w-md text-sm font-medium">
+      Search guides or tags
+      <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+        placeholder="Try sleep, family or gambling" className="iron-surface mt-2 block w-full px-3 py-2" />
+    </label>
+    {!matches.length && <p role="status">No guides match your search.</p>}
+    {sections.map(section => {
+      const items = matches.filter(guide => guide.section === section);
+      return <GuideDownloadPanel key={section} section={section} items={items}>
     {section === 'Football and matchdays' && (
 
       <section className="iron-surface p-5 sm:p-6 space-y-4">
@@ -176,7 +217,7 @@ export function InformationLibrary() {
 
       </section>
     )}
-    </section>;})}
+    </GuideDownloadPanel>;})}
     <aside className="iron-surface p-4 text-sm"><strong>Worried about withdrawal?</strong> If you may be dependent on alcohol, get medical advice before stopping suddenly. Call 999 for a seizure, hallucinations or severe shaking during withdrawal. <a className="underline" href="https://www.nhs.uk/live-well/alcohol-advice/alcohol-support/">NHS alcohol support</a></aside>
     <section aria-labelledby="charities-title" data-tone="green" className="resource-panel space-y-3 p-4 sm:p-5">
       <h2 id="charities-title" className="font-display text-2xl flex items-center gap-3"><span className="resource-icon"><HeartHandshake size={22} aria-hidden="true" /></span>UK charities and support</h2>
