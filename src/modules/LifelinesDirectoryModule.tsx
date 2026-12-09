@@ -21,7 +21,6 @@ const DIRECTORY_CATEGORIES: CategoryFilter[] = [
   'Smoking',
   'Industry & Trades',
   'Family',
-  'Matchday 0.0%',
 ];
 
 
@@ -31,7 +30,7 @@ export const LifelinesDirectoryModule: React.FC = () => {
     useState<CategoryFilter>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const filteredLifelines = LIFELINES_DIRECTORY.filter((item) => {
+  const filteredLifelines = LIFELINES_DIRECTORY.filter(item => item.category !== 'Matchday 0.0%').filter((item) => {
     const matchesCat =
       selectedCategory === 'All' || item.category === selectedCategory;
     const matchesSearch =

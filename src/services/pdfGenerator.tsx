@@ -339,7 +339,7 @@ export async function downloadB2bProposalPdf(
             • Playbook 5 Sober-Inclusive Workplace Charter &amp; DocuSeal leadership sign-off
           </Text>
           <Text style={styles.bullet}>
-            • 24/7 private on-device access to Alex UK voice coach, Craving Reset &amp; Move the Iron
+            • 24/7 private on-device access to Companion UK voice coach, Craving Reset &amp; Move the Iron
           </Text>
           <Text style={styles.bullet}>
             • Zero surveillance guarantee: employee check-ins and private notes never leave their device

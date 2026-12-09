@@ -10,7 +10,6 @@ import {
   HeartHandshake,
   Moon,
   Search,
-  Settings,
   ShieldAlert,
   Sun,
   Users,
@@ -18,7 +17,6 @@ import {
   X,
 } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
-import { IntegrationsModal } from './components/IntegrationsModal';
 import { IroncladLogo } from './components/IroncladLogo';
 import { PippaIcon } from './components/PippaIcon';
 import { SOSModal } from './components/SOSModal';
@@ -104,8 +102,8 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     id: 'cornerman',
-    label: 'Alex',
-    shortLabel: 'Alex',
+    label: 'Companion',
+    shortLabel: 'Companion',
     subtitle: 'Talk things through',
     icon: PippaIcon,
   },
@@ -201,7 +199,7 @@ function createInitialCornermanMessages(): ChatMessage[] {
       id: 'welcome-msg',
       sender: 'cornerman',
       timestamp: 'Ready 24/7',
-      text: "Alright mate, I'm Alex—your 24/7 UK voice and recovery coach. Here for alcohol, smoking/vaping, gambling, or substance urges, quick £40-budget meals, or talking through a rough shift.\n\nTap Start Live Voice Call to speak with me hands-free, or tell me what's going on right now—how's your day looking?",
+      text: "I'm the Ironclad Companion. You can talk with me about a craving, a difficult day or a change you're trying to make.\n\nYou can type or start a voice call. What's on your mind?",
       citations: validateSourceIds([
         'playbook-1#section-0',
         'playbook-2#section-0',
@@ -216,7 +214,6 @@ export function App() {
   const [activeModule, setActiveModule] = useState<ModuleId>('forge');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const [isSOSOpen, setIsSOSOpen] = useState<boolean>(false);
-  const [isIntegrationsOpen, setIsIntegrationsOpen] = useState<boolean>(false);
 
   // Night Shift / 3 AM Dark Mode (Auto 21:00–06:00 local time + manual override)
   const [nightShift, setNightShift] = useState<boolean>(() => {
@@ -281,7 +278,7 @@ export function App() {
     initialMilestoneState.earnedRecords
   );
 
-  const [config, setConfig] = useState<IntegrationConfig>(() =>
+  const [config] = useState<IntegrationConfig>(() =>
     loadPersisted('integration_config', DEFAULT_INTEGRATION_CONFIG)
   );
   const [weeklySpendGBP, setWeeklySpendGBP] = useState<number>(() =>
@@ -323,7 +320,7 @@ export function App() {
   const [b2bLeads, setB2bLeads] = useState<B2BLeadSubmission[]>(() =>
     loadPersisted('b2b_leads', [])
   );
-  const [webhookLogs, setWebhookLogs] = useState<WebhookLogItem[]>(() =>
+  const [, setWebhookLogs] = useState<WebhookLogItem[]>(() =>
     loadPersisted('webhook_logs', [])
   );
 
@@ -412,11 +409,6 @@ export function App() {
       return sum + (d / 7) * w;
     }, 0)
   ).toString();
-
-  const handleSaveConfig = (next: IntegrationConfig) => {
-    setConfig(next);
-    savePersisted('integration_config', next);
-  };
 
   const handleChangeWeeklySpend = (spend: number) => {
     setWeeklySpendGBP(spend);
@@ -588,7 +580,7 @@ export function App() {
 
   const handleAskCornermanAboutPlaybook = (pb: Playbook) => {
     handleEscalateToCornerman(
-      `Alex, walk me through the core tactics in Playbook ${pb.number}: "${pb.title}" and how I should apply it today.`
+      `Companion, walk me through the core tactics in Playbook ${pb.number}: "${pb.title}" and how I should apply it today.`
     );
   };
 
@@ -809,18 +801,6 @@ export function App() {
               ) : (
                 <Moon className="w-4 h-4 text-[#334155]" />
               )}
-            </button>
-
-            {/* Subtle Settings Cog (Tucked-away developer & webhook config) */}
-            <button
-              id="open-integrations-modal-btn"
-              type="button"
-              onClick={() => setIsIntegrationsOpen(true)}
-              aria-label="Connections and developer settings"
-              title="Connections, API & webhook settings"
-              className="iron-btn-ghost p-1.5 sm:p-2 text-xs cursor-pointer"
-            >
-              <Settings className="w-4 h-4 text-[#475569]" />
             </button>
 
             {/* Persistent One-Tap Craving Reset Button (Strongest Red Treatment) */}
@@ -1120,16 +1100,6 @@ export function App() {
         onTriggerWitchingHourWebhook={handleTriggerWitchingHourWebhook}
       />
 
-      <IntegrationsModal
-        isOpen={isIntegrationsOpen}
-        onClose={() => setIsIntegrationsOpen(false)}
-        config={config}
-        onSaveConfig={handleSaveConfig}
-        webhookLogs={webhookLogs}
-        onTestWitchingHourWebhook={() =>
-          handleTriggerWitchingHourWebhook('Friday 4:45pm test')
-        }
-      />
     </div>
   );
 }

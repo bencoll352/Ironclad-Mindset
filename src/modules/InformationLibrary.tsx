@@ -48,7 +48,7 @@ const guides: { file: string; title: string; section: string; tags: string[]; de
   { file: 'ironclad-5', title: 'The Cook’s Brain Fuel Bible', section: 'Everyday wellbeing', tags: ["Nutrition","Cooking"] },
   { file: 'ironclad-6', title: '3 AM Sleep and Burnout Reset', section: 'Everyday wellbeing', tags: ["Sleep","Burnout"] },
   { file: 'ironclad-7', title: 'Move the Iron Training Guide', section: 'Everyday wellbeing', tags: ["Movement","Training"] },
-  { file: 'ironclad-8', title: 'UK Sober Social Matchday Manual', section: 'Family and social life', tags: ["Alcohol-free","Football"] },
+  { file: 'ironclad-8', title: 'UK Sober Social Matchday Manual', section: 'Football and matchdays', tags: ["Alcohol-free","Football"] },
   { file: 'ironclad-9', title: 'In Their Corner Family Guide', section: 'Family and social life', tags: ["Family","Recovery support"] },
   { file: 'ironclad-10', title: 'UK Workplace Leaders Playbook', section: 'Workplace wellbeing', tags: ["Leadership","Workplace"] },
   { file: 'ironclad-11', title: '30-Day Team Reset Challenge', section: 'Workplace wellbeing', tags: ["Teams","Workplace"] },
@@ -92,8 +92,7 @@ export function InformationLibrary() {
           </div>
         </article>)}
       </div>
-    </section>)}
-    {!search && (
+    {section === 'Football and matchdays' && (
 
       <section className="iron-surface p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -101,9 +100,9 @@ export function InformationLibrary() {
             <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
               Matchday
             </span>
-            <h2 className="font-display text-xl font-bold text-[#121518] mt-0.5">
+            <h3 className="font-display text-xl font-bold text-[#121518] mt-0.5">
               Sober matchday &amp; top UK 0.0% swaps
-            </h2>
+            </h3>
           </div>
         </div>
 
@@ -134,6 +133,7 @@ export function InformationLibrary() {
 
       </section>
     )}
+    </section>)}
     <aside className="iron-surface p-4 text-sm"><strong>Worried about withdrawal?</strong> If you may be dependent on alcohol, get medical advice before stopping suddenly. Call 999 for a seizure, hallucinations or severe shaking during withdrawal. <a className="underline" href="https://www.nhs.uk/live-well/alcohol-advice/alcohol-support/">NHS alcohol support</a></aside>
     <section aria-labelledby="charities-title" className="space-y-3">
       <h2 id="charities-title" className="font-display text-2xl">UK charities and support</h2>

@@ -1,7 +1,7 @@
 /**
  * VoiceEngine Abstraction Layer (/src/services/voiceEngine.ts)
  *
- * Provides a clean, provider-agnostic voice adapter for Alex:
+ * Provides a clean, provider-agnostic voice adapter for Companion:
  * - Maps raw browser SpeechSynthesis voices to clean human labels (never exposes raw strings like "Google UK English Female [UK]")
  * - Wraps browser-native Kokoro-82M neural TTS (kokoro-js) + Web Speech API fallback
  * - Exposes clean drop-in hooks for `phonon-tts` (WASM/WebGPU) and `pipecat` real-time voice streaming
@@ -40,7 +40,7 @@ export interface CleanVoicePersonaOption {
 export const CLEAN_BRITISH_VOICE_PRESETS: CleanVoicePersonaOption[] = [
   {
     id: 'uk-female-warm',
-    label: 'British Female — Warm (Alex)',
+    label: 'British Female — Warm (Companion)',
     gender: 'female',
     neuralVoiceId: 'bf_emma',
     browserKeywords: ['sonia', 'emma', 'google uk english female', 'serena', 'kate'],

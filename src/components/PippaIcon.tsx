@@ -7,7 +7,7 @@ interface PippaIconProps {
 }
 
 /**
- * Custom icon for "Alex":
+ * Custom icon for "Companion":
  * Warm British female coach silhouette with sleek comms headset and real-time voice pulse.
  */
 export const PippaIcon: React.FC<PippaIconProps> = ({

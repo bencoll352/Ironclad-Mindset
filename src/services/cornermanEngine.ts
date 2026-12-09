@@ -357,8 +357,8 @@ function extractUserTopicSnippet(text: string): string {
 }
 
 /**
- * Context-aware, non-repeating built-in UK recovery coach responder ("Alex").
- * Tracks multi-turn conversation history, remembers what Alex already suggested,
+ * Context-aware, non-repeating built-in UK recovery coach responder ("Companion").
+ * Tracks multi-turn conversation history, remembers what Companion already suggested,
  * handles natural conversational follow-ups ("yes", "no", "still tempted", "6/10", greetings, etc.),
  * and always invites real back-and-forth dialogue.
  */
@@ -389,7 +389,7 @@ export function generateBuiltInCompanionResponse(
   ) {
     const reply = pickNonRepeating(
       [
-        "I'm Alex—your 24/7 UK voice and recovery coach right here inside Ironclad. You can talk to me hands-free about cravings after a shift, pub plans, stress, or quick meals on a £40 budget. What's on your plate today?",
+        "I'm the Ironclad Companion. We can talk through a craving, a difficult moment or a change you'd like to make. What's going on for you today?",
         "Think of me as a steady mate in your corner, any hour of the day. Talk through what's winding you up, run a 60-second breathing reset together, or sort a quick meal. How's your head right now?",
       ],
       previousBotReplies,
@@ -404,7 +404,7 @@ export function generateBuiltInCompanionResponse(
 
   // 3. Casual greeting / opening hello
   const strippedOfPippa = latestLower
-    .replace(/\b(?:alex|pippa)\b/gi, '')
+    .replace(/\b(?:ironclad companion|companion|alex|pippa)\b/gi, '')
     .replace(/[,!?.]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -416,7 +416,7 @@ export function generateBuiltInCompanionResponse(
   ) {
     const reply = pickNonRepeating(
       [
-        "Alright mate! Good to hear from you. How's your day going so far—have you just clocked off, or just checking in?",
+        "Hey. How's your day going so far?",
         "Hey! I'm right here with you. What's happening in your world right now—smooth sailing, or is something starting to tug at you?",
         "Hello! Glad you popped in. Tell me how you're actually feeling today—tired, buzzing, stressed, or doing alright?",
       ],
@@ -960,7 +960,7 @@ export function buildFridgeCompanionRecipe(
 }
 
 /**
- * Main client caller for Alex.
+ * Main client caller for Companion.
  * Calls the server-side endpoint (Supabase Edge Function) if configured, or runs the
  * upgraded multi-turn built-in UK voice coach offline/locally with zero API keys needed.
  */
@@ -993,7 +993,7 @@ export async function requestCornermanCompanion(options: {
     return generateBuiltInCompanionResponse(
       bounded,
       'offline',
-      'You are currently offline. Alex built-in voice coach & tools are active.'
+      'You are currently offline. Companion built-in voice coach & tools are active.'
     );
   }
 
@@ -1001,7 +1001,7 @@ export async function requestCornermanCompanion(options: {
     return generateBuiltInCompanionResponse(
       bounded,
       'builtin_fallback',
-      'Alex cloud AI service is currently unavailable — showing built-in companion guidance.'
+      'Companion cloud AI service is currently unavailable — showing built-in companion guidance.'
     );
   }
 
@@ -1050,13 +1050,13 @@ export async function requestCornermanCompanion(options: {
       return generateBuiltInCompanionResponse(
         bounded,
         'builtin_fallback',
-        `Alex AI endpoint returned HTTP ${res.status} — using built-in interactive coach.`
+        `Companion AI endpoint returned HTTP ${res.status} — using built-in interactive coach.`
       );
     } catch {
       return generateBuiltInCompanionResponse(
         bounded,
         'builtin_fallback',
-        'Alex AI endpoint is unreachable — using built-in interactive coach.'
+        'Companion AI endpoint is unreachable — using built-in interactive coach.'
       );
     }
   }

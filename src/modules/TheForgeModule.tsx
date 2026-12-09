@@ -90,7 +90,7 @@ const TRIGGER_SUGGESTIONS = [
   'Payday urge',
   'Social circle / night out',
   'Comedown / exhaustion',
-  'Saturday 3pm matchday',
+  'Social plans',
   'Work stress',
   'Quiet evening alone',
 ];
@@ -101,7 +101,7 @@ const HELPED_SUGGESTIONS = [
   'Craving Reset breathing',
   '3-min nicotine surfer',
   '0.0% drink swap',
-  'Spoke with Alex',
+  'Spoke with Companion',
 ];
 
 export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
@@ -1111,7 +1111,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
                 htmlFor="checkin-private-note"
                 className="block text-xs font-medium text-[#334155] mb-1"
               >
-                Private note (kept on this device only — never sent to Alex or workplace tools)
+                Private note (kept on this device only — never sent to Companion or workplace tools)
               </label>
               <input
                 id="checkin-private-note"
