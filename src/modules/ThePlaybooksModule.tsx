@@ -324,7 +324,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
                   className="iron-btn-ghost py-2 px-2 text-[11px] flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <PippaIcon className="w-3 h-3 text-[#0284C7]" />
-                  Ask Pippa
+                  Ask Alex
                 </button>
               </div>
             </div>
@@ -485,7 +485,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
                     className="iron-btn-primary py-2 px-3 text-xs flex items-center gap-1.5 cursor-pointer"
                   >
                     <PippaIcon className="w-3.5 h-3.5" />
-                    Ask Pippa
+                    Ask Alex
                   </button>
                   <button
                     id="close-playbook-modal-btn"

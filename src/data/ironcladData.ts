@@ -803,7 +803,7 @@ export const PLAYBOOKS: Playbook[] = [
         body: [
           '1. Name It: Call out what is actually firing (Hungry, Angry, Lonely, Tired, Payday rush, or Shift Comedown).',
           '2. Nurture First: Drink cold water, eat protein within 15 minutes, or run 60 seconds of breathing before making any decision.',
-          '3. Safe Release: Discharge the wired adrenaline using a 20-minute Move the Iron bodyweight circuit, brisk walk, or talking out loud with Pippa.',
+          '3. Safe Release: Discharge the wired adrenaline using a 20-minute Move the Iron bodyweight circuit, brisk walk, or talking out loud with Alex.',
           '4. Reprogram & Anchor Stone: Every time you ride out a craving without caving, you carve a stronger anchor stone and retrain your 20x autopilot.',
         ],
       },
@@ -817,7 +817,7 @@ export const PLAYBOOKS: Playbook[] = [
           '4. Keep real food and 0.0% swaps cold and ready at home.',
           '5. Use Move the Iron for 10–20 minutes after hard shifts to burn off cortisol.',
           '6. Check in daily inside The Forge so Pattern Radar spots your triggers early.',
-          '7. Lean on The Locker Room or Pippa before you ever feel isolated.',
+          '7. Lean on The Locker Room or Alex before you ever feel isolated.',
         ],
         actionPoints: [
           'Complete the 3-step Lock the Accounts Gambling Friction Kit below if betting or payday urges are on your radar.',

@@ -101,7 +101,7 @@ const HELPED_SUGGESTIONS = [
   'Craving Reset breathing',
   '3-min nicotine surfer',
   '0.0% drink swap',
-  'Spoke with Pippa',
+  'Spoke with Alex',
 ];
 
 export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
@@ -1111,7 +1111,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
                 htmlFor="checkin-private-note"
                 className="block text-xs font-medium text-[#334155] mb-1"
               >
-                Private note (kept on this device only — never sent to Pippa or workplace tools)
+                Private note (kept on this device only — never sent to Alex or workplace tools)
               </label>
               <input
                 id="checkin-private-note"

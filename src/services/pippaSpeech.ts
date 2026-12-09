@@ -1,5 +1,5 @@
 /**
- * Pippa UK English Speech & Real-Time Voice Conversation Engine
+ * Alex UK English Speech & Real-Time Voice Conversation Engine
  *
  * Supports three voice backends seamlessly:
  * 1. "neural" (Default): Built-in Kokoro-82M neural UK female TTS running locally in the browser
@@ -408,7 +408,7 @@ export async function preloadNeuralUkVoice(): Promise<KokoroInstanceLike | null>
   notifyNeuralStatus({
     state: 'loading',
     progress: 5,
-    detail: 'Loading Pippa’s neural UK voice (one-time ~86 MB, cached offline)…',
+    detail: 'Loading Alex’s neural UK voice (one-time ~86 MB, cached offline)…',
   });
 
   kokoroLoadPromise = (async () => {
@@ -841,7 +841,7 @@ function speakViaBrowserFallback(
 }
 
 /**
- * Speaks Pippa's reply using:
+ * Speaks Alex's reply using:
  * 1) Local Voicebox server if selected & profile set
  * 2) In-browser Kokoro-82M neural UK female voice (bf_emma / bf_alice / bf_isabella / bf_lily)
  * 3) Instant browser UK speechSynthesis fallback if neural model is still loading or unavailable
@@ -1022,7 +1022,7 @@ export function createUkSpeechRecognizer(
     }
     const messages: Record<string, string> = {
       'not-allowed':
-        'Microphone permission was blocked. Allow microphone access in your browser to talk to Pippa.',
+        'Microphone permission was blocked. Allow microphone access in your browser to talk to Alex.',
       'service-not-allowed':
         'Speech recognition is disabled in this browser context. Try Chrome, Edge, or Safari over HTTPS.',
       network:

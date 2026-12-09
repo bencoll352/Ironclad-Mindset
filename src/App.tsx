@@ -104,8 +104,8 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     id: 'cornerman',
-    label: 'Pippa',
-    shortLabel: 'Pippa',
+    label: 'Alex',
+    shortLabel: 'Alex',
     subtitle: 'Talk things through',
     icon: PippaIcon,
   },
@@ -201,7 +201,7 @@ function createInitialCornermanMessages(): ChatMessage[] {
       id: 'welcome-msg',
       sender: 'cornerman',
       timestamp: 'Ready 24/7',
-      text: "Alright mate, I'm Pippa—your 24/7 UK voice and recovery coach. Here for alcohol, smoking/vaping, gambling, or substance urges, quick £40-budget meals, or talking through a rough shift.\n\nTap Start Live Voice Call to speak with me hands-free, or tell me what's going on right now—how's your day looking?",
+      text: "Alright mate, I'm Alex—your 24/7 UK voice and recovery coach. Here for alcohol, smoking/vaping, gambling, or substance urges, quick £40-budget meals, or talking through a rough shift.\n\nTap Start Live Voice Call to speak with me hands-free, or tell me what's going on right now—how's your day looking?",
       citations: validateSourceIds([
         'playbook-1#section-0',
         'playbook-2#section-0',
@@ -588,7 +588,7 @@ export function App() {
 
   const handleAskCornermanAboutPlaybook = (pb: Playbook) => {
     handleEscalateToCornerman(
-      `Pippa, walk me through the core tactics in Playbook ${pb.number}: "${pb.title}" and how I should apply it today.`
+      `Alex, walk me through the core tactics in Playbook ${pb.number}: "${pb.title}" and how I should apply it today.`
     );
   };
 

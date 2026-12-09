@@ -357,8 +357,8 @@ function extractUserTopicSnippet(text: string): string {
 }
 
 /**
- * Context-aware, non-repeating built-in UK recovery coach responder ("Pippa").
- * Tracks multi-turn conversation history, remembers what Pippa already suggested,
+ * Context-aware, non-repeating built-in UK recovery coach responder ("Alex").
+ * Tracks multi-turn conversation history, remembers what Alex already suggested,
  * handles natural conversational follow-ups ("yes", "no", "still tempted", "6/10", greetings, etc.),
  * and always invites real back-and-forth dialogue.
  */
@@ -389,7 +389,7 @@ export function generateBuiltInCompanionResponse(
   ) {
     const reply = pickNonRepeating(
       [
-        "I'm Pippa—your 24/7 UK voice and recovery coach right here inside Ironclad. You can talk to me hands-free about cravings after a shift, pub plans, stress, or quick meals on a £40 budget. What's on your plate today?",
+        "I'm Alex—your 24/7 UK voice and recovery coach right here inside Ironclad. You can talk to me hands-free about cravings after a shift, pub plans, stress, or quick meals on a £40 budget. What's on your plate today?",
         "Think of me as a steady mate in your corner, any hour of the day. Talk through what's winding you up, run a 60-second breathing reset together, or sort a quick meal. How's your head right now?",
       ],
       previousBotReplies,
@@ -404,7 +404,7 @@ export function generateBuiltInCompanionResponse(
 
   // 3. Casual greeting / opening hello
   const strippedOfPippa = latestLower
-    .replace(/\bpippa\b/gi, '')
+    .replace(/\b(?:alex|pippa)\b/gi, '')
     .replace(/[,!?.]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -960,7 +960,7 @@ export function buildFridgeCompanionRecipe(
 }
 
 /**
- * Main client caller for Pippa.
+ * Main client caller for Alex.
  * Calls the server-side endpoint (Supabase Edge Function) if configured, or runs the
  * upgraded multi-turn built-in UK voice coach offline/locally with zero API keys needed.
  */
@@ -993,7 +993,7 @@ export async function requestCornermanCompanion(options: {
     return generateBuiltInCompanionResponse(
       bounded,
       'offline',
-      'You are currently offline. Pippa built-in voice coach & tools are active.'
+      'You are currently offline. Alex built-in voice coach & tools are active.'
     );
   }
 
@@ -1001,7 +1001,7 @@ export async function requestCornermanCompanion(options: {
     return generateBuiltInCompanionResponse(
       bounded,
       'builtin_fallback',
-      'Pippa cloud AI service is currently unavailable — showing built-in companion guidance.'
+      'Alex cloud AI service is currently unavailable — showing built-in companion guidance.'
     );
   }
 
@@ -1050,13 +1050,13 @@ export async function requestCornermanCompanion(options: {
       return generateBuiltInCompanionResponse(
         bounded,
         'builtin_fallback',
-        `Pippa AI endpoint returned HTTP ${res.status} — using built-in interactive coach.`
+        `Alex AI endpoint returned HTTP ${res.status} — using built-in interactive coach.`
       );
     } catch {
       return generateBuiltInCompanionResponse(
         bounded,
         'builtin_fallback',
-        'Pippa AI endpoint is unreachable — using built-in interactive coach.'
+        'Alex AI endpoint is unreachable — using built-in interactive coach.'
       );
     }
   }
@@ -1065,6 +1065,6 @@ export async function requestCornermanCompanion(options: {
   return generateBuiltInCompanionResponse(
     bounded,
     'builtin_fallback',
-    'Pippa interactive UK voice coach active (no API key required).'
+    'Built-in guidance is active.'
   );
 }
