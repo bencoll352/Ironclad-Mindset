@@ -65,8 +65,8 @@ export const DEFAULT_PIPPA_VOICE_PREFS: PippaVoicePreferences = {
   voiceboxUrl: 'http://127.0.0.1:17493',
   voiceboxProfileId: '',
   browserVoiceURI: '',
-  rate: 1.0,
-  pitch: 1.02,
+  rate: 0.96,
+  pitch: 1.0,
   autoSpeak: true,
 };
 

@@ -114,10 +114,11 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
     }
   }, [activePlaybook, highlightedSectionIdx]);
 
+  const availableTools = PLAYBOOKS.filter(playbook => playbook.id === 'playbook-4');
   const filteredPlaybooks = searchQuery.trim()
     ? oramaMatchedIds !== null
-      ? PLAYBOOKS.filter((pb) => oramaMatchedIds.includes(pb.id))
-      : PLAYBOOKS.filter((pb) => {
+      ? availableTools.filter((pb) => oramaMatchedIds.includes(pb.id))
+      : availableTools.filter((pb) => {
           const q = searchQuery.toLowerCase();
           return (
             pb.title.toLowerCase().includes(q) ||
@@ -126,7 +127,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
             pb.summary.toLowerCase().includes(q)
           );
         })
-    : PLAYBOOKS;
+    : availableTools;
 
   const handleDownloadPlaybookPdf = async (pb: Playbook) => {
     setDownloadingPdfId(pb.id);
@@ -220,13 +221,13 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
       <section className="iron-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
-            <BookOpen className="w-4 h-4" /> Practical guides & interactive worksheets
+            <BookOpen className="w-4 h-4" /> Worksheets
           </span>
           <h1 className="font-display text-2xl font-bold text-[#121518] mt-0.5">
-            The Playbooks
+            Interactive tools
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
-            6 visual guides covering your first 30 days, £40 food shopping, UK matchdays, HALT &amp; CBT reframing, workplace policy, and mind management.
+            Use the HALT check or work through a trigger with the CBT worksheet.
           </p>
         </div>
 

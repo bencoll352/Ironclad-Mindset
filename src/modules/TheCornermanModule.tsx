@@ -258,7 +258,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
             setIsListening(false);
             void sendPromptRef.current(toSend, false, true);
           }
-        }, 900);
+        }, 1450);
       },
       onEnd: () => {
         recognizerRef.current = null;
@@ -430,7 +430,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
       setIsThinking(false);
       isThinkingRef.current = false;
 
-      if (fromVoiceCall || voicePrefsRef.current.autoSpeak) {
+      if (fromVoiceCall ? isLiveCallRef.current : voicePrefsRef.current.autoSpeak) {
         speakMessage(botMsg.id, botMsg.text);
       }
       return;
@@ -1094,12 +1094,12 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-semibold text-[#121518]">
                     {isSpeaking
-                      ? 'Pippa is speaking (UK English)…'
+                      ? 'Pippa is speaking…'
                       : isThinking
                         ? 'Pippa is thinking…'
                         : isListening
                           ? 'Listening live — speak naturally, Pippa will reply'
-                          : 'Live voice ready'}
+                          : 'Microphone paused'}
                   </div>
                   {liveTranscript && (
                     <div className="text-xs text-[#0284C7] truncate font-medium">
@@ -1125,7 +1125,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                     onClick={() => handleStopSpeaking(true)}
                     className="iron-btn-secondary py-1.5 px-3 text-xs cursor-pointer"
                   >
-                    Interrupt
+                    Speak now
                   </button>
                 )}
               </div>

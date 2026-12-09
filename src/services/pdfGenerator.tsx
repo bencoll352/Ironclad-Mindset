@@ -306,7 +306,7 @@ export async function downloadB2bProposalPdf(
             <Text>£{input.programInvestmentGBP.toLocaleString('en-GB')}</Text>
           </View>
           <View style={styles.row}>
-            <Text>Estimated Annual Workplace Savings</Text>
+            <Text>Illustrative Annual Savings (40% reduction assumed)</Text>
             <Text>£{input.estimatedAnnualSavingsGBP.toLocaleString('en-GB')}</Text>
           </View>
           <View style={styles.row}>

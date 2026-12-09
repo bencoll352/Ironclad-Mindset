@@ -149,7 +149,7 @@ export const ForWorkplacesModule: React.FC<ForWorkplacesModuleProps> = ({
     const summary = `IRONCLAD MINDSET — UK CORPORATE RESILIENCE PROPOSAL
 Prepared for: ${companyName} (${contactName}, ${sector})
 Team Size: ${employeeCount} employees
-Estimated Annual Savings: £${estimatedAnnualSavingsGBP.toLocaleString('en-GB')} (${roiMultiplier}x ROI)
+Illustrative Annual Savings (40% assumption): £${estimatedAnnualSavingsGBP.toLocaleString('en-GB')} (${roiMultiplier}x ROI)
 - Reduced Sick Days: £${reducedSickDaysGBP.toLocaleString('en-GB')}
 - Recovered Productivity: £${recoveredProductivityGBP.toLocaleString('en-GB')}
 - Staff Retention: £${staffRetentionGBP.toLocaleString('en-GB')}
@@ -161,6 +161,10 @@ Programme: ${packageInterest} (£${programInvestmentGBP.toLocaleString('en-GB')}
 
   return (
     <div className="space-y-6">
+      <section aria-label="Employer downloads" className="iron-card flex flex-wrap gap-4 p-4 text-sm">
+        <a className="underline" href={import.meta.env.BASE_URL + 'guides/ironclad-10.pdf'} download>Download the Workplace Leaders Playbook</a>
+        <a className="underline" href={import.meta.env.BASE_URL + 'guides/ironclad-11.pdf'} download>Download the 30-Day Team Reset Challenge</a>
+      </section>
       {/* Header */}
       <section className="iron-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -171,7 +175,7 @@ Programme: ${packageInterest} (£${programInvestmentGBP.toLocaleString('en-GB')}
             For Workplaces (B2B)
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
-            Model UK absenteeism &amp; productivity ROI across alcohol, burnout, smoking breaks, and gambling financial stress—then generate a branded proposal PDF.
+            Find tools to support staff, explore a workplace charter and build a proposal. The calculator assumes a 40% reduction in modelled costs and lost days.
           </p>
         </div>
 

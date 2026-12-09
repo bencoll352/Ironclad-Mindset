@@ -124,15 +124,8 @@ const NAV_ITEMS: NavItem[] = [
     icon: Utensils,
   },
   {
-    id: 'library', label: 'Information library', shortLabel: 'Library',
-    subtitle: 'Read or download a guide', icon: BookOpen,
-  },
-  {
-    id: 'playbooks',
-    label: 'Playbooks',
-    shortLabel: 'Playbooks',
-    subtitle: 'Practical recovery guides',
-    icon: BookOpen,
+    id: 'library', label: 'Resources', shortLabel: 'Resources',
+    subtitle: 'Guides and worksheets', icon: BookOpen,
   },
   {
     id: 'lifelines',
@@ -145,7 +138,7 @@ const NAV_ITEMS: NavItem[] = [
     id: 'locker',
     label: 'The Locker Room',
     shortLabel: 'Locker',
-    subtitle: 'Private peer community',
+    subtitle: 'Example peer check-ins',
     icon: Users,
   },
   {
@@ -877,7 +870,7 @@ export function App() {
 
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
-              const active = activeModule === item.id;
+              const active = activeModule === item.id || (item.id === 'library' && activeModule === 'playbooks');
               return (
                 <React.Fragment key={item.id}>
                   {item.dividerBefore && (
@@ -1023,6 +1016,20 @@ export function App() {
                 />
               )}
 
+              {(activeModule === 'library' || activeModule === 'playbooks') && (
+                <nav aria-label="Resources" className="mb-4 flex flex-wrap gap-2">
+                  <button type="button" aria-current={activeModule === 'library' ? 'page' : undefined}
+                    className={activeModule === 'library' ? 'iron-btn-primary px-3 py-2 text-sm' : 'iron-btn-ghost px-3 py-2 text-sm'}
+                    onClick={() => setActiveModule('library')}>Guides &amp; downloads</button>
+                  <button type="button" aria-current={activeModule === 'playbooks' ? 'page' : undefined}
+                    className={activeModule === 'playbooks' ? 'iron-btn-primary px-3 py-2 text-sm' : 'iron-btn-ghost px-3 py-2 text-sm'}
+                    onClick={() => {
+                      setInitialOpenPlaybookId(null);
+                      setInitialOpenSectionIndex(null);
+                      setActiveModule('playbooks');
+                    }}>Interactive tools</button>
+                </nav>
+              )}
               {activeModule === 'library' && <InformationLibrary />}
               {activeModule === 'playbooks' && (
                 <ThePlaybooksModule
@@ -1073,7 +1080,7 @@ export function App() {
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
-          const active = activeModule === item.id;
+          const active = activeModule === item.id || (item.id === 'library' && activeModule === 'playbooks');
           return (
             <button
               key={item.id}

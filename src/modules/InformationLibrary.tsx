@@ -1,5 +1,40 @@
 import { useState } from 'react';
 
+const STADIUM_AND_PUB_SWAPS = [
+  {
+    name: 'Guinness 0.0% Draught / Can',
+    type: 'Nitrogen stout (0.0% ABV)',
+    whereToFind:
+      'London Stadium, Emirates, Spurs, plus 3,500+ UK pubs & supermarkets',
+    chefVerdict:
+      'Same ruby-black pour, creamy head, and roasted barley character as standard Guinness, with only 75 kcal a pint.',
+  },
+  {
+    name: 'Lucky Saint 0.5% Unfiltered Lager',
+    type: 'Bavarian pilsner style',
+    whereToFind:
+      'On draught in 1,000+ UK pubs (Mitchells & Butlers, Greene King, Young’s)',
+    chefVerdict:
+      'Crisp biscuit malt body and citrus hop finish—a proper draught pint for a 3pm kick-off.',
+  },
+  {
+    name: 'Mash Gang “Chug” & “Stoop”',
+    type: 'UK craft hazy pale ale (0.5% ABV)',
+    whereToFind:
+      'Independent craft bars, Club Soda Covent Garden, Waitrose & online',
+    chefVerdict:
+      'Bright Citra and Mosaic hop aroma that satisfies craft beer fans immediately.',
+  },
+  {
+    name: 'Premier League & UK stadium concourses',
+    type: 'Matchday tactic',
+    whereToFind:
+      'London Stadium, Villa Park, Emirates, Portman Road & fan zones',
+    chefVerdict:
+      'Ask bar staff for Guinness 0.0 or Heineken 0.0 poured into a standard stadium cup—zero fuss in the stands.',
+  },
+];
+
 const charities = [
   { name: 'WithYou', about: 'Talk online with a trained recovery worker about alcohol or drugs.', action: 'Chat with a recovery worker', support: 'https://www.wearewithyou.org.uk/find-support/talk-to-a-trained-recovery-worker', donate: 'https://www.wearewithyou.org.uk/get-involved/make-a-donation' },
   { name: 'Adfam', about: 'Information and support for families and friends affected by someone else’s substance use.', action: 'Find family support', support: 'https://adfam.org.uk/', donate: 'https://cafdonate.cafonline.org/393#!/DonationDetails%23%2FDonationDetails' },
@@ -33,7 +68,7 @@ export function InformationLibrary() {
   const base = import.meta.env.BASE_URL + 'guides/';
   return <section aria-labelledby="library-title" className="space-y-6">
     <header>
-      <h1 id="library-title" className="font-display text-4xl">Information library</h1>
+      <h1 id="library-title" className="font-display text-4xl">Guides and downloads</h1>
       <p className="mt-2 text-sm">Read or download guides on recovery, everyday wellbeing, and supporting others.</p>
     </header>
     <label className="block max-w-md text-sm font-medium">
@@ -58,6 +93,47 @@ export function InformationLibrary() {
         </article>)}
       </div>
     </section>)}
+    {!search && (
+
+      <section className="iron-surface p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
+              Matchday
+            </span>
+            <h2 className="font-display text-xl font-bold text-[#121518] mt-0.5">
+              Sober matchday &amp; top UK 0.0% swaps
+            </h2>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {STADIUM_AND_PUB_SWAPS.map((swap, idx) => (
+            <div
+              key={idx}
+              className="bg-white border border-[#E2E8F0] rounded-xl p-4 space-y-2 flex flex-col justify-between"
+            >
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-medium text-[#7A263A] block">
+                  {swap.type}
+                </span>
+                <h3 className="font-display text-base font-bold text-[#121518]">
+                  {swap.name}
+                </h3>
+                <p className="text-xs text-[#334155] leading-relaxed">
+                  {swap.chefVerdict}
+                </p>
+              </div>
+              <div className="pt-2 border-t border-[#E2E8F0] text-xs text-[#121518]">
+                <strong className="text-[#7A263A]">Where to find: </strong>
+                {swap.whereToFind}
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </section>
+    )}
     <aside className="iron-surface p-4 text-sm"><strong>Worried about withdrawal?</strong> If you may be dependent on alcohol, get medical advice before stopping suddenly. Call 999 for a seizure, hallucinations or severe shaking during withdrawal. <a className="underline" href="https://www.nhs.uk/live-well/alcohol-advice/alcohol-support/">NHS alcohol support</a></aside>
     <section aria-labelledby="charities-title" className="space-y-3">
       <h2 id="charities-title" className="font-display text-2xl">UK charities and support</h2>

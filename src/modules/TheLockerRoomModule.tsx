@@ -121,13 +121,13 @@ export const TheLockerRoomModule: React.FC<TheLockerRoomModuleProps> = ({
       <section className="iron-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
-            <Users className="w-4 h-4" /> Private member peer community
+            <Users className="w-4 h-4" /> Example peer check-ins
           </span>
           <h1 className="font-display text-2xl font-bold text-[#121518] mt-0.5">
             The Locker Room
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
-            Honest, judgment-free peer check-ins across alcohol, drugs, smoking/vaping, gambling, and shift life.
+            Browse example posts and try out a check-in. For a peer group you can join, see Lifelines.
           </p>
         </div>
 
@@ -169,7 +169,7 @@ export const TheLockerRoomModule: React.FC<TheLockerRoomModuleProps> = ({
               <strong>2. No medical detox advice:</strong> Never tell someone to stop heavy daily alcohol or substance use cold turkey—signpost to NHS 111, GP, or 999.
             </li>
             <li className="bg-white border border-[#E2E8F0] rounded-lg p-3">
-              <strong>3. Protect anonymity:</strong> What is shared in The Locker Room stays in The Locker Room. Use anonymous posting anytime.
+              <strong>3. Protect anonymity:</strong> Use an alias and leave out names, contact details and other identifying information.
             </li>
             <li className="bg-white border border-[#E2E8F0] rounded-lg p-3">
               <strong>4. Flag concerns fast:</strong> Use the Flag button on any post if someone needs urgent support or breaks ground rules.
