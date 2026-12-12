@@ -201,16 +201,14 @@ export const MoveTheIronModule: React.FC<MoveTheIronModuleProps> = ({
 
       {activeTab === 'bodyweight' && (
         <div className="space-y-6">
-          <div>
-            <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 bg-[#F8FAFC]">
-              <img
-                src={import.meta.env.BASE_URL + 'images/move-home-workout.jpg'}
-                alt="Sunlit at-home workout setup with charcoal exercise mat, foam roller, water bottle, towel, and kettlebell"
-                decoding="async"
-                className="w-full h-full object-cover object-right-bottom"
-              />
-            </div>
-            <p className="mt-2 text-xs italic text-[#475569]">
+          <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
+            <img
+              src={import.meta.env.BASE_URL + 'images/move-home-workout.jpg'}
+              alt="Sunlit at-home workout setup with charcoal exercise mat, foam roller, water bottle, towel, and kettlebell"
+              decoding="async"
+              className="w-full h-full object-cover object-right-bottom"
+            />
+            <p className="pointer-events-none absolute top-3 left-3 max-w-[78%] sm:max-w-[65%] rounded-xl bg-[#121518]/60 backdrop-blur-sm px-3 py-1.5 text-xs sm:text-sm italic leading-snug text-white/95">
               “Move the body to quiet the mind—twenty minutes of honest work resets the whole evening.”
             </p>
           </div>

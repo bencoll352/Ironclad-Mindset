@@ -481,17 +481,17 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
           </div>
 
           <div className="md:col-span-5 max-w-2xl w-full md:justify-self-end">
-            <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 bg-[#F8FAFC]">
+            <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
               <img
                 src={import.meta.env.BASE_URL + 'images/forge-coastal-sunrise.jpg'}
                 alt="Calm coastal sunrise viewed across a weathered wooden deck"
                 decoding="async"
                 className="w-full h-full object-cover object-right-bottom"
               />
+              <p className="pointer-events-none absolute top-2.5 left-2.5 max-w-[78%] rounded-xl bg-[#121518]/60 backdrop-blur-sm px-3 py-1.5 text-[11px] sm:text-xs italic leading-snug text-white/95">
+                “Win the morning before the noise starts—one steady day at a time.”
+              </p>
             </div>
-            <p className="mt-2 text-xs italic text-[#475569]">
-              “Win the morning before the noise starts—one steady day at a time.”
-            </p>
           </div>
         </div>
 

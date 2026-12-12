@@ -153,17 +153,17 @@ export function GuideDownloadPanel({
             const featureImage = guideFeatureImages[guide.file];
             return <article key={guide.file} className="iron-card p-4 flex flex-col gap-3">
               {featureImage && (
-                <div>
-                  <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 bg-[#F8FAFC]">
-                    <img
-                      src={import.meta.env.BASE_URL + featureImage.src}
-                      alt={featureImage.alt}
-                      decoding="async"
-                      className="w-full h-full object-cover object-right-bottom"
-                      loading="lazy"
-                    />
-                  </div>
-                  <p className="mt-2 text-xs italic text-[#475569]">{featureImage.quote}</p>
+                <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
+                  <img
+                    src={import.meta.env.BASE_URL + featureImage.src}
+                    alt={featureImage.alt}
+                    decoding="async"
+                    className="w-full h-full object-cover object-right-bottom"
+                    loading="lazy"
+                  />
+                  <p className="pointer-events-none absolute top-2.5 left-2.5 max-w-[78%] rounded-xl bg-[#121518]/60 backdrop-blur-sm px-2.5 py-1.5 text-[11px] sm:text-xs italic leading-snug text-white/95">
+                    {featureImage.quote}
+                  </p>
                 </div>
               )}
               <div className="flex items-start gap-3">
@@ -204,7 +204,7 @@ export function InformationLibrary() {
         <p className="mt-2 text-sm">Read or download guides on recovery, everyday wellbeing, and supporting others.</p>
       </div>
       <div className="max-w-2xl mb-4">
-        <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 bg-[#F8FAFC]">
+        <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
           <img
             src={import.meta.env.BASE_URL + 'images/resources-notebooks.jpg'}
             alt="Neatly stacked linen notebooks, pen, and coffee mug in morning daylight"
@@ -212,10 +212,10 @@ export function InformationLibrary() {
             loading="lazy"
             className="w-full h-full object-cover object-right-bottom"
           />
+          <p className="pointer-events-none absolute top-2.5 left-2.5 max-w-[78%] sm:max-w-[68%] rounded-xl bg-[#121518]/60 backdrop-blur-sm px-3 py-1.5 text-[11px] sm:text-xs italic leading-snug text-white/95">
+            “Write it down, clear your head, and keep a simple plan ready for tough moments.”
+          </p>
         </div>
-        <p className="mt-2 text-xs italic text-[#475569]">
-          “Write it down, clear your head, and keep a simple plan ready for tough moments.”
-        </p>
       </div>
     </header>
     <label className="block max-w-md text-sm font-medium">
@@ -226,7 +226,7 @@ export function InformationLibrary() {
     {!search && (
       <section aria-label="Featured Evening Reset" className="iron-card p-4 sm:p-5 grid gap-5 md:grid-cols-12 items-center mb-6">
         <div className="md:col-span-6 max-w-2xl w-full">
-          <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 bg-[#F8FAFC]">
+          <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
             <img
               src={import.meta.env.BASE_URL + 'images/sleep-calm-bedroom.jpg'}
               alt="Calm bedroom in soft evening light with a warm bedside lamp, open book, and mug of tea"
@@ -234,10 +234,10 @@ export function InformationLibrary() {
               className="w-full h-full object-cover object-right-bottom"
               loading="lazy"
             />
+            <p className="pointer-events-none absolute top-2.5 left-2.5 max-w-[78%] rounded-xl bg-[#121518]/60 backdrop-blur-sm px-2.5 py-1.5 text-[11px] sm:text-xs italic leading-snug text-white/95">
+              “Rest is part of the work—turn the light down, slow your breathing, and let tomorrow start fresh.”
+            </p>
           </div>
-          <p className="mt-2 text-xs italic text-[#475569]">
-            “Rest is part of the work—turn the light down, slow your breathing, and let tomorrow start fresh.”
-          </p>
         </div>
         <div className="md:col-span-6 space-y-2.5">
           <h2 className="font-display text-xl font-bold">Sleep, Burnout &amp; Evening Reset</h2>

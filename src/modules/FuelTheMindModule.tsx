@@ -123,16 +123,14 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
   return (
     <div className="space-y-6">
       {/* Featured Hero Banner */}
-      <div>
-        <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 bg-[#F8FAFC]">
-          <img
-            src={import.meta.env.BASE_URL + 'images/fuel-steak-skillet.jpg'}
-            alt="Overhead cast-iron skillet with seared rump steak, cavolo nero, roasted beetroot, garlic, and lemon"
-            decoding="async"
-            className="w-full h-full object-cover object-right-bottom"
-          />
-        </div>
-        <p className="mt-2 text-xs italic text-[#475569]">
+      <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
+        <img
+          src={import.meta.env.BASE_URL + 'images/fuel-steak-skillet.jpg'}
+          alt="Overhead cast-iron skillet with seared rump steak, cavolo nero, roasted beetroot, garlic, and lemon"
+          decoding="async"
+          className="w-full h-full object-cover object-right-bottom"
+        />
+        <p className="pointer-events-none absolute top-3 left-3 max-w-[78%] sm:max-w-[65%] rounded-xl bg-[#121518]/60 backdrop-blur-sm px-3 py-1.5 text-xs sm:text-sm italic leading-snug text-white/95">
           “Real food steadies your blood sugar, calms the 5pm noise, and fuels tomorrow’s shift.”
         </p>
       </div>
