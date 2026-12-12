@@ -724,11 +724,11 @@ export function App() {
       {/* PERSISTENT GLOBAL HEADER                                            */}
       {/* =================================================================== */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-[#E2E8F0] px-3 sm:px-6 py-3 no-print">
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-2.5 sm:gap-4">
           <button
             type="button"
             onClick={() => setActiveModule('forge')}
-            className="text-left cursor-pointer min-w-0 shrink"
+            className="text-left cursor-pointer min-w-0 flex-1 sm:flex-initial"
           >
             <IroncladLogo />
           </button>
@@ -785,7 +785,7 @@ export function App() {
             )}
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {/* Live Combined Money Protected Pill */}
             <button
               type="button"
@@ -812,7 +812,7 @@ export function App() {
               aria-label={nightShift ? 'Switch to Day Mode' : 'Switch to Night Shift Dark Mode'}
               aria-pressed={nightShift}
               title={nightShift ? 'Night Shift Dark Mode active (click for Day Mode)' : 'Day Mode (click for Night Shift Dark Mode)'}
-              className="iron-btn-ghost p-1.5 sm:p-2 text-xs cursor-pointer"
+              className="iron-btn-ghost p-1.5 sm:p-2 text-xs cursor-pointer shrink-0"
             >
               {nightShift ? (
                 <Sun className="w-4 h-4 text-[#1BB1E7]" />
@@ -826,7 +826,7 @@ export function App() {
               id="global-sos-red-btn"
               type="button"
               onClick={() => setIsSOSOpen(true)}
-              className="iron-btn-urgent px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 cursor-pointer"
+              className="iron-btn-urgent px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap shrink-0"
             >
               <ShieldAlert className="w-4 h-4" />
               <span>Craving Reset</span>

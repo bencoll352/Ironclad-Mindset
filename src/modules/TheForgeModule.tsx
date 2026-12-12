@@ -432,50 +432,66 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
         aria-label="Daily sobriety summary"
         className="forge-overview space-y-5"
       >
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-5">
-          <div>
-            <span className="text-xs font-semibold text-[#7A263A]">
-              {new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}
-            </span>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#121518] mt-0.5">
-              The Forge
-            </h1>
-            <p className="text-sm text-[#475569] mt-0.5">
-              Your check-ins, milestones and savings in one place.
-            </p>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center border-b border-[#E2E8F0] pb-5">
+          <div className="md:col-span-7 space-y-4">
+            <div>
+              <span className="text-xs font-semibold text-[#7A263A]">
+                {new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}
+              </span>
+              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#121518] mt-0.5">
+                The Forge
+              </h1>
+              <p className="text-sm text-[#475569] mt-0.5">
+                Your check-ins, milestones and savings in one place.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                id="forge-plus-one-day-btn"
+                type="button"
+                onClick={() => {
+                  onIncrementStreak();
+                  setSavedNotice('Added +1 alcohol-free day to your streak.');
+                  setTimeout(() => setSavedNotice(null), 3000);
+                }}
+                className="iron-btn-primary py-2.5 px-4 text-sm flex items-center gap-2 cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                Log an alcohol-free day
+              </button>
+
+              <button
+                id="reset-streak-keep-badges-btn"
+                type="button"
+                onClick={() => {
+                  onResetStreakKeepBadges();
+                  setSavedNotice(
+                    `Active streak reset to Day 0. Your ${milestoneSummary.unlockedCount} earned Iron Milestones are preserved.`
+                  );
+                  setTimeout(() => setSavedNotice(null), 4000);
+                }}
+                className="iron-btn-ghost py-2.5 px-3.5 text-xs flex items-center gap-1.5 cursor-pointer"
+                title="Resets active streak to 0 while keeping all earned milestone badges"
+              >
+                <RotateCcw className="w-3.5 h-3.5 text-[#7A263A]" />
+                Reset active streak
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              id="forge-plus-one-day-btn"
-              type="button"
-              onClick={() => {
-                onIncrementStreak();
-                setSavedNotice('Added +1 alcohol-free day to your streak.');
-                setTimeout(() => setSavedNotice(null), 3000);
-              }}
-              className="iron-btn-primary py-2.5 px-4 text-sm flex items-center gap-2 cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              Log an alcohol-free day
-            </button>
-
-            <button
-              id="reset-streak-keep-badges-btn"
-              type="button"
-              onClick={() => {
-                onResetStreakKeepBadges();
-                setSavedNotice(
-                  `Active streak reset to Day 0. Your ${milestoneSummary.unlockedCount} earned Iron Milestones are preserved.`
-                );
-                setTimeout(() => setSavedNotice(null), 4000);
-              }}
-              className="iron-btn-ghost py-2.5 px-3.5 text-xs flex items-center gap-1.5 cursor-pointer"
-              title="Resets active streak to 0 while keeping all earned milestone badges"
-            >
-              <RotateCcw className="w-3.5 h-3.5 text-[#7A263A]" />
-              Reset active streak
-            </button>
+          <div className="md:col-span-5 max-w-2xl w-full md:justify-self-end">
+            <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
+              <img
+                src={import.meta.env.BASE_URL + 'images/forge-coastal-sunrise.jpg'}
+                alt="Calm coastal sunrise viewed across a weathered wooden deck"
+                decoding="async"
+                className="w-full h-full object-cover object-right-bottom"
+              />
+              <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/85 [.night-shift_&]:bg-[#121518]/80 backdrop-blur-sm text-[#121518] [.night-shift_&]:text-[#F8F9FA] text-[11px] font-semibold">
+                Daily Reset
+              </span>
+            </div>
           </div>
         </div>
 

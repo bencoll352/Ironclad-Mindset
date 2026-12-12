@@ -14,8 +14,11 @@ export default defineConfig({
       includeAssets: [
         'favicon.svg',
         'ironclad-badge.jpg',
+        'images/forge-coastal-sunrise.jpg',
         'images/fuel-steak-skillet.jpg',
         'images/move-home-workout.jpg',
+        'images/resources-notebooks.jpg',
+        'images/sleep-calm-bedroom.jpg',
         'images/sleep-evening-reset.jpg',
       ],
       manifest: {
@@ -45,7 +48,7 @@ export default defineConfig({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,svg,jpg,webp,png,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,jpg,jpeg,png,webp,ico,woff2}'],
         globIgnores: ['**/kokoro-*.js', '**/ort-*.wasm'],
         navigateFallback: '/Ironclad-Mindset/index.html',
         navigateFallbackDenylist: [/^\/api\//, /\/functions\/v1\//, /\/rest\/v1\//],

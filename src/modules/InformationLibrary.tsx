@@ -110,9 +110,9 @@ const guideFeatureImages: Partial<
     label: 'At Home Feature',
   },
   'ironclad-6': {
-    src: 'images/sleep-evening-reset.jpg',
-    alt: 'Calm evening wind-down bedside scene with steaming chamomile tea, open book, and warm lamp',
-    label: 'Sleep & Burnout Reset',
+    src: 'images/sleep-calm-bedroom.jpg',
+    alt: 'Calm bedroom in soft evening light with a warm bedside lamp, open book, and mug of tea',
+    label: '3:00 AM Reset',
   },
   'ironclad-h5': {
     src: 'images/sleep-evening-reset.jpg',
@@ -153,14 +153,15 @@ export function GuideDownloadPanel({
             const featureImage = guideFeatureImages[guide.file];
             return <article key={guide.file} className="iron-card p-4 flex flex-col gap-3">
               {featureImage && (
-                <div className="aspect-video w-full rounded-xl overflow-hidden shadow-sm border border-[#E2E8F0] relative bg-[#121518]">
+                <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
                   <img
                     src={import.meta.env.BASE_URL + featureImage.src}
                     alt={featureImage.alt}
+                    decoding="async"
                     className="w-full h-full object-cover object-right-bottom"
                     loading="lazy"
                   />
-                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#121518]/80 text-white text-[11px] font-semibold backdrop-blur-xs">
+                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/85 [.night-shift_&]:bg-[#121518]/80 backdrop-blur-sm text-[#121518] [.night-shift_&]:text-[#F8F9FA] text-[11px] font-semibold">
                     {featureImage.label}
                   </span>
                 </div>
@@ -197,9 +198,25 @@ export function InformationLibrary() {
   const sections = (Object.keys(sectionStyles) as Array<keyof typeof sectionStyles>)
     .filter(section => matches.some(guide => guide.section === section));
   return <section aria-labelledby="library-title" className="space-y-6">
-    <header>
-      <h1 id="library-title" className="font-display text-4xl">Guides and downloads</h1>
-      <p className="mt-2 text-sm">Read or download guides on recovery, everyday wellbeing, and supporting others.</p>
+    <header className="space-y-4">
+      <div>
+        <h1 id="library-title" className="font-display text-4xl">Guides and downloads</h1>
+        <p className="mt-2 text-sm">Read or download guides on recovery, everyday wellbeing, and supporting others.</p>
+      </div>
+      <div className="max-w-2xl mb-4">
+        <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
+          <img
+            src={import.meta.env.BASE_URL + 'images/resources-notebooks.jpg'}
+            alt="Neatly stacked linen notebooks, pen, and coffee mug in morning daylight"
+            decoding="async"
+            loading="lazy"
+            className="w-full h-full object-cover object-right-bottom"
+          />
+          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/85 [.night-shift_&]:bg-[#121518]/80 backdrop-blur-sm text-[#121518] [.night-shift_&]:text-[#F8F9FA] text-[11px] font-semibold">
+            Guides &amp; Playbooks
+          </span>
+        </div>
+      </div>
     </header>
     <label className="block max-w-md text-sm font-medium">
       Search guides or tags
@@ -207,17 +224,20 @@ export function InformationLibrary() {
         placeholder="Try sleep, family or gambling" className="iron-surface mt-2 block w-full px-3 py-2" />
     </label>
     {!search && (
-      <section aria-label="Featured Evening Reset" className="iron-card p-4 sm:p-5 grid gap-4 md:grid-cols-12 items-center">
-        <div className="md:col-span-6 aspect-video w-full rounded-xl overflow-hidden shadow-sm border border-[#E2E8F0] relative bg-[#121518]">
-          <img
-            src={import.meta.env.BASE_URL + 'images/sleep-evening-reset.jpg'}
-            alt="Calm evening wind-down bedside scene with steaming chamomile tea, open book, and warm lamp"
-            className="w-full h-full object-cover object-right-bottom"
-            loading="lazy"
-          />
-          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#121518]/80 text-white text-[11px] font-semibold backdrop-blur-xs">
-            Evening Wind-Down
-          </span>
+      <section aria-label="Featured Evening Reset" className="iron-card p-4 sm:p-5 grid gap-5 md:grid-cols-12 items-center mb-6">
+        <div className="md:col-span-6 max-w-2xl w-full">
+          <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
+            <img
+              src={import.meta.env.BASE_URL + 'images/sleep-calm-bedroom.jpg'}
+              alt="Calm bedroom in soft evening light with a warm bedside lamp, open book, and mug of tea"
+              decoding="async"
+              className="w-full h-full object-cover object-right-bottom"
+              loading="lazy"
+            />
+            <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/85 [.night-shift_&]:bg-[#121518]/80 backdrop-blur-sm text-[#121518] [.night-shift_&]:text-[#F8F9FA] text-[11px] font-semibold">
+              3:00 AM Reset
+            </span>
+          </div>
         </div>
         <div className="md:col-span-6 space-y-2.5">
           <h2 className="font-display text-xl font-bold">Sleep, Burnout &amp; Evening Reset</h2>
