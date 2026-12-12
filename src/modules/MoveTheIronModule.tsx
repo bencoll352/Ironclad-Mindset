@@ -201,15 +201,18 @@ export const MoveTheIronModule: React.FC<MoveTheIronModuleProps> = ({
 
       {activeTab === 'bodyweight' && (
         <div className="space-y-6">
-          <div className="aspect-video w-full rounded-xl overflow-hidden shadow-sm border border-[#E2E8F0] relative bg-[#121518]">
-            <img
-              src={import.meta.env.BASE_URL + 'images/move-home-workout.jpg'}
-              alt="Sunlit at-home workout setup with charcoal exercise mat, foam roller, water bottle, towel, and kettlebell"
-              className="w-full h-full object-cover object-right-bottom"
-            />
-            <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#121518]/80 text-white text-xs font-semibold backdrop-blur-xs">
-              At Home · 20-Min Craving Reset Circuit
-            </span>
+          <div>
+            <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 bg-[#F8FAFC]">
+              <img
+                src={import.meta.env.BASE_URL + 'images/move-home-workout.jpg'}
+                alt="Sunlit at-home workout setup with charcoal exercise mat, foam roller, water bottle, towel, and kettlebell"
+                decoding="async"
+                className="w-full h-full object-cover object-right-bottom"
+              />
+            </div>
+            <p className="mt-2 text-xs italic text-[#475569]">
+              “Move the body to quiet the mind—twenty minutes of honest work resets the whole evening.”
+            </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

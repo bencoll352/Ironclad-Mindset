@@ -123,15 +123,18 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
   return (
     <div className="space-y-6">
       {/* Featured Hero Banner */}
-      <div className="aspect-video w-full rounded-xl overflow-hidden shadow-sm border border-[#E2E8F0] relative bg-[#121518]">
-        <img
-          src={import.meta.env.BASE_URL + 'images/fuel-steak-skillet.jpg'}
-          alt="Overhead cast-iron skillet with seared rump steak, cavolo nero, roasted beetroot, garlic, and lemon"
-          className="w-full h-full object-cover object-right-bottom"
-        />
-        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#121518]/80 text-white text-xs font-semibold backdrop-blur-xs">
-          Chef-Built Shift Fuel
-        </span>
+      <div>
+        <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 bg-[#F8FAFC]">
+          <img
+            src={import.meta.env.BASE_URL + 'images/fuel-steak-skillet.jpg'}
+            alt="Overhead cast-iron skillet with seared rump steak, cavolo nero, roasted beetroot, garlic, and lemon"
+            decoding="async"
+            className="w-full h-full object-cover object-right-bottom"
+          />
+        </div>
+        <p className="mt-2 text-xs italic text-[#475569]">
+          “Real food steadies your blood sugar, calms the 5pm noise, and fuels tomorrow’s shift.”
+        </p>
       </div>
 
       {/* Header & Category Filters */}

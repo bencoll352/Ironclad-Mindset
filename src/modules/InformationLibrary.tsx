@@ -102,22 +102,22 @@ const guides: { file: keyof typeof guideIcons; title: string; section: keyof typ
 type Guide = (typeof guides)[number];
 
 const guideFeatureImages: Partial<
-  Record<keyof typeof guideIcons, { src: string; alt: string; label: string }>
+  Record<keyof typeof guideIcons, { src: string; alt: string; quote: string }>
 > = {
   'ironclad-h1': {
     src: 'images/move-home-workout.jpg',
     alt: 'Sunlit at-home workout setup with charcoal exercise mat, foam roller, water bottle, towel, and kettlebell',
-    label: 'At Home Feature',
+    quote: '“Burn off the post-shift static before it turns into a habit.”',
   },
   'ironclad-6': {
     src: 'images/sleep-calm-bedroom.jpg',
     alt: 'Calm bedroom in soft evening light with a warm bedside lamp, open book, and mug of tea',
-    label: '3:00 AM Reset',
+    quote: '“Rest is part of the work—quiet the room and let tomorrow start fresh.”',
   },
   'ironclad-h5': {
     src: 'images/sleep-evening-reset.jpg',
     alt: 'Calm evening wind-down bedside scene with steaming chamomile tea, open book, and warm lamp',
-    label: 'Evening Reset',
+    quote: '“Drop the weight of the day before your head hits the pillow.”',
   },
 };
 
@@ -153,17 +153,17 @@ export function GuideDownloadPanel({
             const featureImage = guideFeatureImages[guide.file];
             return <article key={guide.file} className="iron-card p-4 flex flex-col gap-3">
               {featureImage && (
-                <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
-                  <img
-                    src={import.meta.env.BASE_URL + featureImage.src}
-                    alt={featureImage.alt}
-                    decoding="async"
-                    className="w-full h-full object-cover object-right-bottom"
-                    loading="lazy"
-                  />
-                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/85 [.night-shift_&]:bg-[#121518]/80 backdrop-blur-sm text-[#121518] [.night-shift_&]:text-[#F8F9FA] text-[11px] font-semibold">
-                    {featureImage.label}
-                  </span>
+                <div>
+                  <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 bg-[#F8FAFC]">
+                    <img
+                      src={import.meta.env.BASE_URL + featureImage.src}
+                      alt={featureImage.alt}
+                      decoding="async"
+                      className="w-full h-full object-cover object-right-bottom"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p className="mt-2 text-xs italic text-[#475569]">{featureImage.quote}</p>
                 </div>
               )}
               <div className="flex items-start gap-3">
@@ -204,7 +204,7 @@ export function InformationLibrary() {
         <p className="mt-2 text-sm">Read or download guides on recovery, everyday wellbeing, and supporting others.</p>
       </div>
       <div className="max-w-2xl mb-4">
-        <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
+        <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 bg-[#F8FAFC]">
           <img
             src={import.meta.env.BASE_URL + 'images/resources-notebooks.jpg'}
             alt="Neatly stacked linen notebooks, pen, and coffee mug in morning daylight"
@@ -212,10 +212,10 @@ export function InformationLibrary() {
             loading="lazy"
             className="w-full h-full object-cover object-right-bottom"
           />
-          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/85 [.night-shift_&]:bg-[#121518]/80 backdrop-blur-sm text-[#121518] [.night-shift_&]:text-[#F8F9FA] text-[11px] font-semibold">
-            Guides &amp; Playbooks
-          </span>
         </div>
+        <p className="mt-2 text-xs italic text-[#475569]">
+          “Write it down, clear your head, and keep a simple plan ready for tough moments.”
+        </p>
       </div>
     </header>
     <label className="block max-w-md text-sm font-medium">
@@ -226,7 +226,7 @@ export function InformationLibrary() {
     {!search && (
       <section aria-label="Featured Evening Reset" className="iron-card p-4 sm:p-5 grid gap-5 md:grid-cols-12 items-center mb-6">
         <div className="md:col-span-6 max-w-2xl w-full">
-          <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 relative bg-[#F8FAFC]">
+          <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-black/5 [.night-shift_&]:border-white/10 bg-[#F8FAFC]">
             <img
               src={import.meta.env.BASE_URL + 'images/sleep-calm-bedroom.jpg'}
               alt="Calm bedroom in soft evening light with a warm bedside lamp, open book, and mug of tea"
@@ -234,10 +234,10 @@ export function InformationLibrary() {
               className="w-full h-full object-cover object-right-bottom"
               loading="lazy"
             />
-            <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/85 [.night-shift_&]:bg-[#121518]/80 backdrop-blur-sm text-[#121518] [.night-shift_&]:text-[#F8F9FA] text-[11px] font-semibold">
-              3:00 AM Reset
-            </span>
           </div>
+          <p className="mt-2 text-xs italic text-[#475569]">
+            “Rest is part of the work—turn the light down, slow your breathing, and let tomorrow start fresh.”
+          </p>
         </div>
         <div className="md:col-span-6 space-y-2.5">
           <h2 className="font-display text-xl font-bold">Sleep, Burnout &amp; Evening Reset</h2>
