@@ -11,7 +11,13 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'ironclad-badge.jpg'],
+      includeAssets: [
+        'favicon.svg',
+        'ironclad-badge.jpg',
+        'images/fuel-steak-skillet.jpg',
+        'images/move-home-workout.jpg',
+        'images/sleep-evening-reset.jpg',
+      ],
       manifest: {
         name: 'Ironclad Mindset — Forged in Struggle. Built for Strength.',
         short_name: 'Ironclad',
@@ -39,7 +45,7 @@ export default defineConfig({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,svg,jpg,png,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,jpg,webp,png,ico,woff2}'],
         globIgnores: ['**/kokoro-*.js', '**/ort-*.wasm'],
         navigateFallback: '/Ironclad-Mindset/index.html',
         navigateFallbackDenylist: [/^\/api\//, /\/functions\/v1\//, /\/rest\/v1\//],

@@ -200,7 +200,19 @@ export const MoveTheIronModule: React.FC<MoveTheIronModuleProps> = ({
       )}
 
       {activeTab === 'bodyweight' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="space-y-6">
+          <div className="aspect-video w-full rounded-xl overflow-hidden shadow-sm border border-[#E2E8F0] relative bg-[#121518]">
+            <img
+              src={import.meta.env.BASE_URL + 'images/move-home-workout.jpg'}
+              alt="Sunlit at-home workout setup with charcoal exercise mat, foam roller, water bottle, towel, and kettlebell"
+              className="w-full h-full object-cover object-right-bottom"
+            />
+            <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#121518]/80 text-white text-xs font-semibold backdrop-blur-xs">
+              At Home · 20-Min Craving Reset Circuit
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <section className="lg:col-span-5 iron-card p-6 flex flex-col justify-between space-y-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-[#7A263A]">
@@ -293,6 +305,7 @@ export const MoveTheIronModule: React.FC<MoveTheIronModuleProps> = ({
               })}
             </div>
           </section>
+          </div>
         </div>
       )}
 

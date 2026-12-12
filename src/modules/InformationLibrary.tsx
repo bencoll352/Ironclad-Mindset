@@ -101,6 +101,26 @@ const guides: { file: keyof typeof guideIcons; title: string; section: keyof typ
 
 type Guide = (typeof guides)[number];
 
+const guideFeatureImages: Partial<
+  Record<keyof typeof guideIcons, { src: string; alt: string; label: string }>
+> = {
+  'ironclad-h1': {
+    src: 'images/move-home-workout.jpg',
+    alt: 'Sunlit at-home workout setup with charcoal exercise mat, foam roller, water bottle, towel, and kettlebell',
+    label: 'At Home Feature',
+  },
+  'ironclad-6': {
+    src: 'images/sleep-evening-reset.jpg',
+    alt: 'Calm evening wind-down bedside scene with steaming chamomile tea, open book, and warm lamp',
+    label: 'Sleep & Burnout Reset',
+  },
+  'ironclad-h5': {
+    src: 'images/sleep-evening-reset.jpg',
+    alt: 'Calm evening wind-down bedside scene with steaming chamomile tea, open book, and warm lamp',
+    label: 'Evening Reset',
+  },
+};
+
 export function GuideDownloadPanel({
   section,
   items = guides.filter(guide => guide.section === section),
@@ -130,7 +150,21 @@ export function GuideDownloadPanel({
         <div className="grid gap-3 lg:grid-cols-2">
           {group.items.map(guide => {
             const Icon = guideIcons[guide.file];
+            const featureImage = guideFeatureImages[guide.file];
             return <article key={guide.file} className="iron-card p-4 flex flex-col gap-3">
+              {featureImage && (
+                <div className="aspect-video w-full rounded-xl overflow-hidden shadow-sm border border-[#E2E8F0] relative bg-[#121518]">
+                  <img
+                    src={import.meta.env.BASE_URL + featureImage.src}
+                    alt={featureImage.alt}
+                    className="w-full h-full object-cover object-right-bottom"
+                    loading="lazy"
+                  />
+                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#121518]/80 text-white text-[11px] font-semibold backdrop-blur-xs">
+                    {featureImage.label}
+                  </span>
+                </div>
+              )}
               <div className="flex items-start gap-3">
                 <span className="resource-icon resource-icon-small"><Icon size={18} aria-hidden="true" /></span>
                 <div>
@@ -172,6 +206,45 @@ export function InformationLibrary() {
       <input type="search" value={query} onChange={event => setQuery(event.target.value)}
         placeholder="Try sleep, family or gambling" className="iron-surface mt-2 block w-full px-3 py-2" />
     </label>
+    {!search && (
+      <section aria-label="Featured Evening Reset" className="iron-card p-4 sm:p-5 grid gap-4 md:grid-cols-12 items-center">
+        <div className="md:col-span-6 aspect-video w-full rounded-xl overflow-hidden shadow-sm border border-[#E2E8F0] relative bg-[#121518]">
+          <img
+            src={import.meta.env.BASE_URL + 'images/sleep-evening-reset.jpg'}
+            alt="Calm evening wind-down bedside scene with steaming chamomile tea, open book, and warm lamp"
+            className="w-full h-full object-cover object-right-bottom"
+            loading="lazy"
+          />
+          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#121518]/80 text-white text-[11px] font-semibold backdrop-blur-xs">
+            Evening Wind-Down
+          </span>
+        </div>
+        <div className="md:col-span-6 space-y-2.5">
+          <h2 className="font-display text-xl font-bold">Sleep, Burnout &amp; Evening Reset</h2>
+          <p className="text-sm text-[#475569]">
+            Unwind after late shifts with practical 3:00 AM reset tools and a 15-minute evening decompression routine.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <a
+              className="iron-btn-primary inline-flex items-center gap-2 px-3 py-2 text-sm"
+              href={import.meta.env.BASE_URL + 'guides/ironclad-6.pdf'}
+              download
+            >
+              <Download size={15} aria-hidden="true" />
+              3 AM Sleep Reset PDF
+            </a>
+            <a
+              className="iron-btn-secondary inline-flex items-center gap-2 px-3 py-2 text-sm"
+              href={import.meta.env.BASE_URL + 'guides/ironclad-h5.pdf'}
+              download
+            >
+              <Download size={15} aria-hidden="true" />
+              Evening Core Reset PDF
+            </a>
+          </div>
+        </div>
+      </section>
+    )}
     {!matches.length && <p role="status">No guides match your search.</p>}
     {sections.map(section => {
       const items = matches.filter(guide => guide.section === section);

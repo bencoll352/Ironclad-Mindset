@@ -135,7 +135,7 @@ export const RECIPES: Recipe[] = [
     title: 'The Ironclad Steak, Cavolo Nero & Garlic Skillet',
     subtitle:
       'High-heat 12-minute shift recovery skillet with protein, iron, and leafy greens.',
-    imageUrl: '/Ironclad-Mindset/recipes/steak-skillet.svg',
+    imageUrl: import.meta.env.BASE_URL + 'images/fuel-steak-skillet.jpg',
     prepTimeMins: 12,
     costPerServingGBP: 3.45,
     categories: ['15-Min Shift Meals', 'Dopamine Boosters'],

@@ -122,6 +122,18 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Featured Hero Banner */}
+      <div className="aspect-video w-full rounded-xl overflow-hidden shadow-sm border border-[#E2E8F0] relative bg-[#121518]">
+        <img
+          src={import.meta.env.BASE_URL + 'images/fuel-steak-skillet.jpg'}
+          alt="Overhead cast-iron skillet with seared rump steak, cavolo nero, roasted beetroot, garlic, and lemon"
+          className="w-full h-full object-cover object-right-bottom"
+        />
+        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#121518]/80 text-white text-xs font-semibold backdrop-blur-xs">
+          Chef-Built Shift Fuel
+        </span>
+      </div>
+
       {/* Header & Category Filters */}
       <section className="iron-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -191,12 +203,16 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
                       onClick={() =>
                         setExpandedRecipeId(isExpanded ? '' : recipe.id)
                       }
-                      className="w-full sm:w-32 h-24 rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC] flex-shrink-0 cursor-pointer"
+                      className="w-full sm:w-48 aspect-video rounded-xl overflow-hidden shadow-sm border border-[#E2E8F0] bg-[#F8FAFC] flex-shrink-0 cursor-pointer"
                     >
                       <img
                         src={recipe.imageUrl}
-                        alt={recipe.title}
-                        className="w-full h-full object-cover"
+                        alt={
+                          recipe.id === 'recipe-steak-skillet'
+                            ? 'Overhead cast-iron skillet with seared rump steak, cavolo nero, roasted beetroot, garlic, and lemon'
+                            : recipe.title
+                        }
+                        className="w-full h-full object-cover object-right-bottom"
                         loading="lazy"
                       />
                     </div>
@@ -224,12 +240,12 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
                     <p className="text-xs text-[#475569]">{recipe.subtitle}</p>
                   </div>
 
-                  <div className="flex sm:flex-col items-stretch sm:items-end gap-2 flex-shrink-0">
+                  <div className="flex flex-wrap sm:flex-col items-center sm:items-end gap-2 flex-shrink-0">
                     {/* Batch Prep Serving Scaler */}
                     <div
                       role="group"
                       aria-label={`Batch scaler for ${recipe.title}`}
-                      className="inline-flex rounded-lg border border-[#CBD5E1] overflow-hidden bg-[#F8FAFC]"
+                      className="inline-flex flex-shrink-0 rounded-lg border border-[#CBD5E1] overflow-hidden bg-[#F8FAFC]"
                     >
                       {BATCH_OPTIONS.map((b) => {
                         const active = mult === b;
@@ -240,7 +256,7 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
                             onClick={() =>
                               setBatchByRecipe((prev) => ({ ...prev, [recipe.id]: b }))
                             }
-                            className={`px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition ${
+                            className={`px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap cursor-pointer transition ${
                               active
                                 ? 'bg-[#7A263A] text-white'
                                 : 'text-[#334155] hover:bg-white'
