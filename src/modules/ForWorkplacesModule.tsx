@@ -171,7 +171,7 @@ Programme: ${packageInterest} (£${programInvestmentGBP.toLocaleString('en-GB')}
           <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
             <Building2 className="w-4 h-4" /> Commercial UK Workplace Portal
           </span>
-          <h1 className="font-display text-2xl font-bold text-[#121518] mt-0.5">
+          <h1 className="font-display text-2xl font-semibold text-[#121518] mt-0.5">
             For Workplaces (B2B)
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
@@ -208,7 +208,7 @@ Programme: ${packageInterest} (£${programInvestmentGBP.toLocaleString('en-GB')}
         <div className="lg:col-span-7 space-y-5">
           <section className="iron-card p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h2 className="font-display text-lg font-bold text-[#121518] flex items-center gap-2">
+              <h2 className="font-display text-lg font-semibold text-[#121518] flex items-center gap-2">
                 <Calculator className="w-4 h-4 text-[#7A263A]" /> UK Workplace ROI Calculator
               </h2>
               <span className="font-mono-metric text-xs font-semibold text-[#0284C7]">
@@ -220,7 +220,7 @@ Programme: ${packageInterest} (£${programInvestmentGBP.toLocaleString('en-GB')}
               <div>
                 <div className="flex justify-between text-xs mb-1.5">
                   <span className="font-medium text-[#334155]">Team size</span>
-                  <span className="font-mono-metric font-bold text-[#121518]">
+                  <span className="font-mono-metric font-semibold text-[#121518]">
                     {employeeCount} staff
                   </span>
                 </div>
@@ -240,7 +240,7 @@ Programme: ${packageInterest} (£${programInvestmentGBP.toLocaleString('en-GB')}
                   <span className="font-medium text-[#334155]">
                     Daily shift absence / burnout cost
                   </span>
-                  <span className="font-mono-metric font-bold text-[#121518]">
+                  <span className="font-mono-metric font-semibold text-[#121518]">
                     £{dailyBurnoutCostGBP}/day
                   </span>
                 </div>
@@ -259,13 +259,13 @@ Programme: ${packageInterest} (£${programInvestmentGBP.toLocaleString('en-GB')}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="iron-surface p-4">
                 <div className="text-[11px] text-[#475569]">Annual savings</div>
-                <div className="font-mono-metric text-2xl font-bold text-[#7A263A] mt-0.5">
+                <div className="font-mono-metric text-2xl font-semibold text-[#7A263A] mt-0.5">
                   £{estimatedAnnualSavingsGBP.toLocaleString('en-GB')}
                 </div>
               </div>
               <div className="iron-surface p-4">
                 <div className="text-[11px] text-[#475569]">Days recovered</div>
-                <div className="font-mono-metric text-2xl font-bold text-[#0284C7] mt-0.5">
+                <div className="font-mono-metric text-2xl font-semibold text-[#0284C7] mt-0.5">
                   {estimatedDaysRecovered} days/yr
                 </div>
               </div>
@@ -273,7 +273,7 @@ Programme: ${packageInterest} (£${programInvestmentGBP.toLocaleString('en-GB')}
                 <div className="text-[11px] text-[#475569]">
                   Programme investment
                 </div>
-                <div className="font-mono-metric text-2xl font-bold text-[#121518] mt-0.5">
+                <div className="font-mono-metric text-2xl font-semibold text-[#121518] mt-0.5">
                   £{programInvestmentGBP.toLocaleString('en-GB')}
                 </div>
               </div>
@@ -355,7 +355,7 @@ Programme: ${packageInterest} (£${programInvestmentGBP.toLocaleString('en-GB')}
         {/* Right: Lead Capture & Webhook Dispatch */}
         <div className="lg:col-span-5 space-y-5">
           <section className="iron-card p-5 sm:p-6 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#121518]">
+            <h2 className="font-display text-lg font-semibold text-[#121518]">
               Generate Custom Corporate Pack
             </h2>
 

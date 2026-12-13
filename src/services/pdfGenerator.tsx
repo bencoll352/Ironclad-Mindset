@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     fontSize: 9,
     fontFamily: 'Helvetica-Bold',
     color: '#7A263A',
-    textTransform: 'uppercase',
+    
     marginBottom: 4,
   },
   title: {

@@ -240,7 +240,7 @@ export function InformationLibrary() {
           </div>
         </div>
         <div className="md:col-span-6 space-y-2.5">
-          <h2 className="font-display text-xl font-bold">Sleep, Burnout &amp; Evening Reset</h2>
+          <h2 className="font-display text-xl font-semibold">Sleep, Burnout &amp; Evening Reset</h2>
           <p className="text-sm text-[#475569]">
             Unwind after late shifts with practical 3:00 AM reset tools and a 15-minute evening decompression routine.
           </p>
@@ -277,7 +277,7 @@ export function InformationLibrary() {
             <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
               Matchday
             </span>
-            <h3 className="font-display text-xl font-bold text-[#121518] mt-0.5">
+            <h3 className="font-display text-xl font-semibold text-[#121518] mt-0.5">
               Sober matchday &amp; top UK 0.0% swaps
             </h3>
           </div>
@@ -293,7 +293,7 @@ export function InformationLibrary() {
                 <span className="text-[11px] font-medium text-[#7A263A] block">
                   {swap.type}
                 </span>
-                <h3 className="font-display text-base font-bold text-[#121518]">
+                <h3 className="font-display text-base font-semibold text-[#121518]">
                   {swap.name}
                 </h3>
                 <p className="text-xs text-[#334155] leading-relaxed">

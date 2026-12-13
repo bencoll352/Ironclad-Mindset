@@ -141,7 +141,7 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
           <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
             <ChefHat className="w-4 h-4" /> Practical nutrition &amp; £40 weekly budget
           </span>
-          <h1 className="font-display text-2xl font-bold text-[#121518] mt-0.5">
+          <h1 className="font-display text-2xl font-semibold text-[#121518] mt-0.5">
             Fuel the Mind
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
@@ -235,7 +235,7 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
                       </span>
                     </div>
 
-                    <h2 className="font-display text-lg sm:text-xl font-bold text-[#121518]">
+                    <h2 className="font-display text-lg sm:text-xl font-semibold text-[#121518]">
                       {recipe.title}
                     </h2>
                     <p className="text-xs text-[#475569]">{recipe.subtitle}</p>
@@ -296,25 +296,25 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
                         <div className="text-[11px] text-[#475569]">
                           Calories ({mult}x)
                         </div>
-                        <div className="font-mono-metric text-sm font-bold text-[#121518]">
+                        <div className="font-mono-metric text-sm font-semibold text-[#121518]">
                           {recipe.macros.calories * mult} kcal
                         </div>
                       </div>
                       <div>
                         <div className="text-[11px] text-[#475569]">Protein</div>
-                        <div className="font-mono-metric text-sm font-bold text-[#7A263A]">
+                        <div className="font-mono-metric text-sm font-semibold text-[#7A263A]">
                           {recipe.macros.proteinG * mult}g
                         </div>
                       </div>
                       <div>
                         <div className="text-[11px] text-[#475569]">Carbs</div>
-                        <div className="font-mono-metric text-sm font-bold text-[#121518]">
+                        <div className="font-mono-metric text-sm font-semibold text-[#121518]">
                           {recipe.macros.carbsG * mult}g
                         </div>
                       </div>
                       <div>
                         <div className="text-[11px] text-[#475569]">Fats</div>
-                        <div className="font-mono-metric text-sm font-bold text-[#121518]">
+                        <div className="font-mono-metric text-sm font-semibold text-[#121518]">
                           {recipe.macros.fatsG * mult}g
                         </div>
                       </div>
@@ -377,7 +377,7 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
         <aside className="lg:col-span-5 iron-card p-5 sm:p-6 flex flex-col justify-between space-y-5 h-fit sticky top-20">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-[#121518] flex items-center gap-2">
+              <h2 className="font-display text-lg font-semibold text-[#121518] flex items-center gap-2">
                 <ShoppingCart className="w-4 h-4 text-[#7A263A]" /> £40 weekly shopping list
               </h2>
               <button
@@ -392,7 +392,7 @@ export const FuelTheMindModule: React.FC<FuelTheMindModuleProps> = ({
             <div className="iron-surface p-4 flex items-center justify-between">
               <div>
                 <div className="text-xs text-[#475569]">Estimated basket total</div>
-                <div className="font-mono-metric text-2xl font-bold text-[#121518]">
+                <div className="font-mono-metric text-2xl font-semibold text-[#121518]">
                   £{totalBasketGBP.toFixed(2)}{' '}
                   <span className="text-xs font-normal text-[#475569]">/ £40.00 target</span>
                 </div>

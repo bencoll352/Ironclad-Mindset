@@ -795,7 +795,7 @@ export function App() {
             >
               <Flame className="w-4 h-4 text-[#7A263A]" />
               <div className="text-left leading-tight">
-                <div className="font-mono-metric text-xs font-bold text-[#121518]">
+                <div className="font-mono-metric text-xs font-semibold text-[#121518]">
                   Day {streakDays}
                 </div>
                 <div className="font-mono-metric text-[10px] text-[#475569]">
@@ -841,7 +841,7 @@ export function App() {
       <div className="flex-1 max-w-[1440px] w-full mx-auto flex pb-20 lg:pb-8">
         <aside
           aria-label="Primary navigation"
-          className={`hidden lg:flex flex-col justify-between bg-[#F8FAFC] border-r border-[#E2E8F0] transition-all duration-150 p-3 no-print ${
+          className={`hidden lg:flex flex-col justify-between bg-[#F8FAFC] border-r border-[#E2E8F0] transition-colors duration-150 p-3 no-print ${
             sidebarCollapsed ? 'w-20' : 'w-64'
           }`}
         >

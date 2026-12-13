@@ -696,7 +696,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                 <span className="text-xs font-semibold text-[#7A263A]">
                   24/7 UK voice &amp; recovery coach
                 </span>
-                <h1 className="font-display text-xl font-bold text-[#121518]">
+                <h1 className="font-display text-xl font-semibold text-[#121518]">
                   Clearspace
                 </h1>
               </div>
@@ -767,7 +767,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-[#E0F2FE] overflow-hidden">
                   <div
-                    className="h-full bg-[#0284C7] transition-all duration-200"
+                    className="h-full bg-[#0284C7] transition-[width] duration-200"
                     style={{ width: `${neuralStatus.progress}%` }}
                   />
                 </div>
@@ -1043,7 +1043,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
           <div className="flex items-center gap-2 text-xs font-semibold text-[#7A263A]">
             <ChefHat className="w-4 h-4" /> 3-ingredient fridge meal generator
           </div>
-          <h2 className="font-display text-lg font-bold text-[#121518]">
+          <h2 className="font-display text-lg font-semibold text-[#121518]">
             What’s in your fridge right now?
           </h2>
           <p className="text-xs text-[#475569]">
@@ -1139,11 +1139,11 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
                   {[0, 1, 2, 3].map((bar) => (
                     <span
                       key={bar}
-                      className={`w-1 rounded-full transition-all ${
+                      className={`w-1 rounded-full transition-colors ${
                         isSpeaking
-                          ? 'bg-[#7A263A] animate-pulse'
+                          ? 'bg-[#7A263A]'
                           : isListening
-                            ? 'bg-[#0284C7] animate-pulse'
+                            ? 'bg-[#0284C7]'
                             : 'bg-[#94A3B8]'
                       }`}
                       style={{
@@ -1385,7 +1385,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
               role="status"
               className="flex items-center gap-2 text-xs text-[#334155] p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] w-fit"
             >
-              <PippaIcon className="w-4 h-4 text-[#7A263A] animate-pulse" />
+              <PippaIcon className="w-4 h-4 text-[#7A263A]" />
               Clearspace is thinking...
             </div>
           )}
@@ -1403,7 +1403,7 @@ export const TheCornermanModule: React.FC<TheCornermanModuleProps> = ({
             onClick={handleToggleDictation}
             className={`p-2.5 rounded-xl border transition flex items-center justify-center cursor-pointer ${
               isDictating
-                ? 'bg-[#DC2626] text-white border-[#DC2626] animate-pulse'
+                ? 'bg-[#DC2626] text-white border-[#DC2626]'
                 : 'bg-white hover:bg-[#F1F5F9] text-[#7A263A] border-[#CBD5E1]'
             }`}
             aria-label={isDictating ? 'Stop voice dictation' : 'Speak a message to Clearspace'}

@@ -81,10 +81,10 @@ export const IroncladLogo: React.FC<IroncladLogoProps> = ({ compact = false }) =
       {!compact && (
         <div className="flex flex-col leading-tight min-w-0">
           <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
-            <span className="font-display text-[15px] sm:text-xl font-bold tracking-wide text-[#7A263A] whitespace-nowrap">
+            <span className="font-display text-[15px] sm:text-xl font-semibold text-[#7A263A] whitespace-nowrap">
               Ironclad
             </span>
-            <span className="font-display text-[15px] sm:text-xl font-bold tracking-wide text-[#121518] truncate">
+            <span className="font-display text-[15px] sm:text-xl font-semibold text-[#121518] truncate">
               Mindset
             </span>
           </div>

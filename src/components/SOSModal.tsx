@@ -203,7 +203,7 @@ export const SOSModal: React.FC<SOSModalProps> = ({
                 </span>
                 <h2
                   id="sos-modal-title"
-                  className="font-display text-xl sm:text-2xl font-bold text-[#121518]"
+                  className="font-display text-xl sm:text-2xl font-semibold text-[#121518]"
                 >
                   Craving Reset (Hold the Line)
                 </h2>
@@ -294,7 +294,7 @@ export const SOSModal: React.FC<SOSModalProps> = ({
                         transition={{ duration: 0.9, ease: 'easeInOut' }}
                         className="w-36 h-36 rounded-full bg-white border-4 flex flex-col items-center justify-center px-3"
                       >
-                        <span className="font-mono-metric text-3xl font-bold text-[#121518]">
+                        <span className="font-mono-metric text-3xl font-semibold text-[#121518]">
                           {secondsLeft > 0 ? `${phaseCountdown}s` : 'Done'}
                         </span>
                         <span className="text-xs font-semibold text-[#7A263A] mt-1">
@@ -453,12 +453,12 @@ export const SOSModal: React.FC<SOSModalProps> = ({
                   <div className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
                     <CigaretteOff className="w-4 h-4" /> 3-Minute Nicotine Urge Surfer
                   </div>
-                  <div className="font-mono-metric text-5xl font-bold text-[#121518]">
+                  <div className="font-mono-metric text-5xl font-semibold text-[#121518]">
                     {nicotineMins}:{nicotineSecs}
                   </div>
                   <div className="w-full h-2.5 bg-[#E2E8F0] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#0284C7] transition-all duration-300"
+                      className="h-full bg-[#0284C7] transition-[width] duration-300"
                       style={{ width: `${nicotinePct}%` }}
                     />
                   </div>
@@ -489,7 +489,7 @@ export const SOSModal: React.FC<SOSModalProps> = ({
                 </div>
 
                 <div className="lg:col-span-7 space-y-3">
-                  <h3 className="font-display text-lg font-bold text-[#121518]">
+                  <h3 className="font-display text-lg font-semibold text-[#121518]">
                     Outlast the 180-second spike step by step
                   </h3>
                   {NICOTINE_STEPS.map((st, i) => {
@@ -521,7 +521,7 @@ export const SOSModal: React.FC<SOSModalProps> = ({
               <div className="space-y-4">
                 <div className="iron-surface p-5 space-y-3">
                   <div className="flex items-center justify-between flex-wrap gap-2">
-                    <h3 className="font-display text-lg font-bold text-[#121518] flex items-center gap-2">
+                    <h3 className="font-display text-lg font-semibold text-[#121518] flex items-center gap-2">
                       <Lock className="w-4 h-4 text-[#7A263A]" /> Gambling Instant Circuit-Breaker
                     </h3>
                     <span className="text-xs font-medium text-[#0284C7]">

@@ -438,7 +438,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
               <span className="text-xs font-semibold text-[#7A263A]">
                 {new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}
               </span>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#121518] mt-0.5">
+              <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#121518] mt-0.5">
                 The Forge
               </h1>
               <p className="text-sm text-[#475569] mt-0.5">
@@ -503,7 +503,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
             </div>
             <div
               id="current-streak-value"
-              className="font-mono-metric text-3xl sm:text-4xl font-bold text-[#121518] mt-1"
+              className="font-mono-metric text-3xl sm:text-4xl font-semibold text-[#121518] mt-1"
             >
               {streakDays} {streakDays === 1 ? 'day' : 'days'}
             </div>
@@ -520,7 +520,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
               <>
                 <div
                   id="next-milestone-heading"
-                  className="font-display text-xl font-bold text-[#121518] mt-1"
+                  className="font-display text-xl font-semibold text-[#121518] mt-1"
                 >
                   All 12 of 12 Iron Milestones unlocked
                 </div>
@@ -532,7 +532,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
               <>
                 <div
                   id="next-milestone-heading"
-                  className="font-display text-xl font-bold text-[#121518] mt-1"
+                  className="font-display text-xl font-semibold text-[#121518] mt-1"
                 >
                   {milestoneSummary.nextMilestone.title} (Day{' '}
                   {milestoneSummary.nextMilestone.daysRequired})
@@ -562,7 +562,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
             </div>
             <div
               id="total-money-protected-hero"
-              className="font-mono-metric text-3xl sm:text-4xl font-bold text-[#7A263A]"
+              className="font-mono-metric text-3xl sm:text-4xl font-semibold text-[#7A263A]"
             >
               £{totalMoneyProtectedGBP}
             </div>
@@ -590,7 +590,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
               </div>
               <div className="w-full h-2 rounded-full bg-[#E2E8F0] overflow-hidden">
                 <div
-                  className="h-full bg-[#1BB1E7] transition-all duration-300"
+                  className="h-full bg-[#1BB1E7] transition-[width] duration-300"
                   style={{ width: `${goalProgressPct}%` }}
                 />
               </div>
@@ -645,7 +645,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
               </h2>
               <span
                 id="iron-milestones-count"
-                className="font-mono-metric text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FDF2F4] text-[#7A263A] border border-[#7A263A]/30"
+                className="font-mono-metric text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FDF2F4] text-[#7A263A] border border-[#7A263A]/30"
               >
                 {milestoneSummary.unlockedCount} of {milestoneSummary.totalCount} unlocked
               </span>
@@ -700,7 +700,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
                   <span className="font-mono-metric text-xs leading-tight">
                     {dayLabel}
                   </span>
-                  <span className="text-[10px] leading-none opacity-90">
+                  <span className="text-[11px] leading-none opacity-90">
                     {isEarned ? 'Earned' : isNext ? 'Next' : 'Locked'}
                   </span>
                 </button>
@@ -719,7 +719,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
           <div>
-            <h2 className="font-display text-xl font-bold text-[#121518] flex items-center gap-2">
+            <h2 className="font-display text-xl font-semibold text-[#121518] flex items-center gap-2">
               <Activity className="w-4 h-4 text-[#7A263A]" />
               Your commitments
             </h2>
@@ -755,7 +755,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="text-sm font-bold text-[#121518]">
+                    <div className="text-sm font-semibold text-[#121518]">
                       {track.id === 'custom' && track.customTitle
                         ? track.customTitle
                         : track.label}
@@ -784,7 +784,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
                   <>
                     <div className="flex items-center justify-between">
                       <div>
-                        <span className="font-mono-metric text-2xl font-bold text-[#121518]">
+                        <span className="font-mono-metric text-2xl font-semibold text-[#121518]">
                           {effectiveDays}
                         </span>{' '}
                         <span className="text-xs text-[#475569]">
@@ -930,7 +930,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
         >
           <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
             <div>
-              <h2 className="font-display text-xl font-bold text-[#121518]">
+              <h2 className="font-display text-xl font-semibold text-[#121518]">
                 Log today
               </h2>
               <p className="text-xs text-[#475569]">
@@ -1222,7 +1222,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
           {/* 28-Day Heatmap from actual dated entries */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <h2 className="font-display text-xl font-bold text-[#121518] flex items-center gap-2">
+              <h2 className="font-display text-xl font-semibold text-[#121518] flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-[#7A263A]" />
                 Last 28 days (from dated check-ins)
               </h2>
@@ -1278,7 +1278,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
                 <h3 className="text-sm font-semibold text-[#121518] flex items-center gap-2">
                   <span>Self-reported craving and mood trends</span>
                   {isSampleChart && (
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F0F9FF] text-[#0284C7] border border-[#BAE6FD]">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F0F9FF] text-[#0284C7] border border-[#BAE6FD]">
                       Illustrative sample curve
                     </span>
                   )}
@@ -1405,7 +1405,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
                           {entry.date}
                         </span>
                         <span
-                          className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
+                          className={`text-[11px] font-semibold px-1.5 py-0.5 rounded ${
                             entry.alcoholFree
                               ? 'bg-[#FDF2F4] text-[#7A263A]'
                               : 'bg-[#FEF2F2] text-[#B91C1C]'
@@ -1414,7 +1414,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
                           {entry.alcoholFree ? 'On track' : 'Setback'}
                         </span>
                         {entry.trackId && (
-                          <span className="text-[10px] uppercase tracking-wide text-[#475569]">
+                          <span className="text-[11px] text-[#475569]">
                             {entry.trackId}
                           </span>
                         )}
@@ -1458,11 +1458,11 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3">
           <div>
-            <span className="text-xs font-semibold text-[#0284C7] uppercase tracking-wide flex items-center gap-1.5">
+            <span className="text-xs font-semibold text-[#0284C7] flex items-center gap-1.5">
               <TrendingUp className="w-3.5 h-3.5" />
               On-device trigger correlation
             </span>
-            <h2 className="font-display text-xl font-bold text-[#121518] mt-0.5">
+            <h2 className="font-display text-xl font-semibold text-[#121518] mt-0.5">
               Your Pattern Radar
             </h2>
           </div>
@@ -1525,7 +1525,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
             <span className="text-xs font-semibold text-[#7A263A]">
               Why we built Ironclad Mindset
             </span>
-            <h2 className="font-display text-lg font-bold text-[#121518] mt-0.5">
+            <h2 className="font-display text-lg font-semibold text-[#121518] mt-0.5">
               “{FOUNDER_MANIFESTO.headline}”
             </h2>
             <p className="text-xs text-[#475569] mt-0.5">
@@ -1603,7 +1603,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
           >
             <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
               <div>
-                <h2 className="font-display text-xl font-bold text-[#121518]">
+                <h2 className="font-display text-xl font-semibold text-[#121518]">
                   Iron Milestones ({milestoneSummary.unlockedCount} of {milestoneSummary.totalCount} unlocked)
                 </h2>
                 <p className="text-xs text-[#475569]">
@@ -1642,7 +1642,7 @@ export const TheForgeModule: React.FC<TheForgeModuleProps> = ({
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-mono-metric text-sm font-bold text-[#121518]">
+                        <span className="font-mono-metric text-sm font-semibold text-[#121518]">
                           Day {badge.daysRequired}
                         </span>
                         {isEarned || isNext ? (

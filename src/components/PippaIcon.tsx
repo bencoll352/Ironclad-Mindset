@@ -21,7 +21,7 @@ export const PippaIcon: React.FC<PippaIconProps> = ({
         {isSpeaking && (
           <span
             aria-hidden="true"
-            className="absolute -inset-1 rounded-2xl border-2 border-[#1BB1E7] animate-ping opacity-65"
+            className="absolute -inset-1 rounded-2xl border-2 border-[#1BB1E7]"
           />
         )}
         <svg

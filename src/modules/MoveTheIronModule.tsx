@@ -142,7 +142,7 @@ export const MoveTheIronModule: React.FC<MoveTheIronModuleProps> = ({
           <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
             <Dumbbell className="w-4 h-4" /> Shift-end cortisol &amp; craving reset
           </span>
-          <h1 className="font-display text-2xl font-bold text-[#121518] mt-0.5">
+          <h1 className="font-display text-2xl font-semibold text-[#121518] mt-0.5">
             Move the Iron
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
@@ -231,10 +231,10 @@ export const MoveTheIronModule: React.FC<MoveTheIronModuleProps> = ({
             </div>
 
             <div className="text-center py-4 space-y-2">
-              <div className="font-mono-metric text-6xl font-bold text-[#121518]">
+              <div className="font-mono-metric text-6xl font-semibold text-[#121518]">
                 {intervalSec}s
               </div>
-              <h2 className="font-display text-xl font-bold text-[#121518]">
+              <h2 className="font-display text-xl font-semibold text-[#121518]">
                 {currentExercise.name}
               </h2>
               <p className="text-xs text-[#475569]">{currentExercise.cue}</p>
@@ -278,7 +278,7 @@ export const MoveTheIronModule: React.FC<MoveTheIronModuleProps> = ({
           </section>
 
           <section className="lg:col-span-7 iron-surface p-5 sm:p-6 space-y-3">
-            <h3 className="font-display text-lg font-bold text-[#121518]">
+            <h3 className="font-display text-lg font-semibold text-[#121518]">
               5-Move Circuit Order (Repeat 4 Rounds · 40s On / 20s Off)
             </h3>
             <div className="space-y-2.5">
@@ -316,7 +316,7 @@ export const MoveTheIronModule: React.FC<MoveTheIronModuleProps> = ({
             <div className="text-xs font-semibold text-[#0284C7] flex items-center justify-center gap-1.5">
               <Clock className="w-4 h-4" /> 15-Minute Brisk Walk Head-Clearer
             </div>
-            <div className="font-mono-metric text-5xl font-bold text-[#121518]">
+            <div className="font-mono-metric text-5xl font-semibold text-[#121518]">
               {walkMins}:{walkSecs}
             </div>
             <p className="text-xs text-[#475569]">
@@ -352,7 +352,7 @@ export const MoveTheIronModule: React.FC<MoveTheIronModuleProps> = ({
           </section>
 
           <section className="lg:col-span-7 iron-surface p-5 sm:p-6 space-y-3">
-            <h3 className="font-display text-lg font-bold text-[#121518] flex items-center gap-2">
+            <h3 className="font-display text-lg font-semibold text-[#121518] flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#7A263A]" /> Walk Mindset Reflection Prompts
             </h3>
             <div className="space-y-3">
@@ -374,7 +374,7 @@ export const MoveTheIronModule: React.FC<MoveTheIronModuleProps> = ({
         <section className="iron-card p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-display text-lg font-bold text-[#121518]">
+              <h2 className="font-display text-lg font-semibold text-[#121518]">
                 8-Minute Post-Shift Kitchen &amp; Trade Mobility
               </h2>
               <p className="text-xs text-[#475569]">

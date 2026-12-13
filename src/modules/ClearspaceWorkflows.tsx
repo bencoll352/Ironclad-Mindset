@@ -140,7 +140,7 @@ export function ClearspaceWorkflows({ mode, onPrepare }: { mode: AgentMode; onPr
           <h3 className="font-display text-base">Your specialists</h3>
           <ul className="mt-3 divide-y text-sm">
             {[...new Set(options.map(workflow => workflow.role))].map(role => (
-              <li key={role} className={`py-2 ${role === active.role ? 'font-bold' : ''}`}>{role}</li>
+              <li key={role} className={`py-2 ${role === active.role ? 'font-semibold' : ''}`}>{role}</li>
             ))}
           </ul>
         </aside>

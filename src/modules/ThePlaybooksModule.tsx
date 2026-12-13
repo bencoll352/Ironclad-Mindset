@@ -223,7 +223,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
           <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
             <BookOpen className="w-4 h-4" /> Worksheets
           </span>
-          <h1 className="font-display text-2xl font-bold text-[#121518] mt-0.5">
+          <h1 className="font-display text-2xl font-semibold text-[#121518] mt-0.5">
             Interactive tools
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
@@ -262,7 +262,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
                 <span className="text-xs text-[#475569]">{pb.readTime}</span>
               </div>
 
-              <h2 className="font-display text-xl font-bold text-[#121518] leading-snug">
+              <h2 className="font-display text-xl font-semibold text-[#121518] leading-snug">
                 {pb.title}
               </h2>
               <p className="text-xs text-[#334155] leading-relaxed">
@@ -276,7 +276,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
                 <ul className="space-y-1 text-xs text-[#334155]">
                   {pb.keyTakeaways.map((kt, idx) => (
                     <li key={idx} className="flex items-start gap-1.5">
-                      <span className="text-[#7A263A] font-bold">•</span>
+                      <span className="text-[#7A263A] font-semibold">•</span>
                       <span>{kt}</span>
                     </li>
                   ))}
@@ -339,7 +339,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
             <span className="text-xs font-semibold text-[#7A263A]">
               Playbook 4 worksheet archive
             </span>
-            <h2 className="font-display text-lg font-bold text-[#121518]">
+            <h2 className="font-display text-lg font-semibold text-[#121518]">
               Saved HALT & CBT trigger reframes ({cbtEntries.length})
             </h2>
           </div>
@@ -444,7 +444,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
                   </span>
                   <h2
                     id="playbook-reader-title"
-                    className="font-display text-xl sm:text-2xl font-bold text-[#121518]"
+                    className="font-display text-xl sm:text-2xl font-semibold text-[#121518]"
                   >
                     {activePlaybook.title}
                   </h2>
@@ -519,7 +519,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
                       }`}
                     >
                       <div className="flex items-center justify-between flex-wrap gap-2">
-                        <h3 className="font-display text-lg font-bold text-[#121518]">
+                        <h3 className="font-display text-lg font-semibold text-[#121518]">
                           {sec.heading}
                         </h3>
                         {sec.badge && (
@@ -574,7 +574,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
                         <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
                           <Lock className="w-3.5 h-3.5" /> Lock the Accounts — 3-Step Friction Kit
                         </span>
-                        <h3 className="font-display text-lg font-bold text-[#121518]">
+                        <h3 className="font-display text-lg font-semibold text-[#121518]">
                           Payday &amp; Matchday Gambling Circuit-Breaker
                         </h3>
                       </div>
@@ -655,7 +655,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
                         <span className="text-xs font-semibold text-[#7A263A]">
                           Interactive worksheet
                         </span>
-                        <h3 className="font-display text-lg font-bold text-[#121518]">
+                        <h3 className="font-display text-lg font-semibold text-[#121518]">
                           Log a trigger and generate a balanced reframe
                         </h3>
                       </div>
@@ -816,7 +816,7 @@ export const ThePlaybooksModule: React.FC<ThePlaybooksModuleProps> = ({
                     <div className="flex items-center gap-2 text-xs font-semibold text-[#7A263A]">
                       <FileSignature className="w-4 h-4" /> DocuSeal workplace charter sign-off
                     </div>
-                    <h3 className="font-display text-lg font-bold text-[#121518]">
+                    <h3 className="font-display text-lg font-semibold text-[#121518]">
                       Deploy this policy for your UK team
                     </h3>
                     <p className="text-xs text-[#475569]">

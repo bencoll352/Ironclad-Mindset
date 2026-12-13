@@ -49,7 +49,7 @@ export const LifelinesDirectoryModule: React.FC = () => {
           <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
             <HeartHandshake className="w-4 h-4" /> Free UK crisis, addiction, trade &amp; family directory
           </span>
-          <h1 className="font-display text-2xl font-bold text-[#121518] mt-0.5">
+          <h1 className="font-display text-2xl font-semibold text-[#121518] mt-0.5">
             Lifelines &amp; UK Directory
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
@@ -120,7 +120,7 @@ export const LifelinesDirectoryModule: React.FC = () => {
                   </span>
                 </div>
 
-                <h2 className="font-display text-lg font-bold text-[#121518]">
+                <h2 className="font-display text-lg font-semibold text-[#121518]">
                   {item.name}
                 </h2>
                 <p className="text-xs text-[#334155] leading-relaxed">
@@ -167,11 +167,11 @@ export const LifelinesDirectoryModule: React.FC = () => {
           <ShieldAlert className="w-5 h-5 text-[#E63946] flex-shrink-0" />
           <span>
             <strong className="text-[#B91C1C]">UK medical safety notice:</strong> Never stop heavy daily alcohol or substance use suddenly without medical advice — contact{' '}
-            <a href="tel:111" className="text-[#0284C7] font-bold underline">
+            <a href="tel:111" className="text-[#0284C7] font-semibold underline">
               NHS 111
             </a>
             , your GP, or{' '}
-            <a href="tel:999" className="text-[#B91C1C] font-bold underline">
+            <a href="tel:999" className="text-[#B91C1C] font-semibold underline">
               999
             </a>{' '}
             in an emergency.

@@ -123,7 +123,7 @@ export const TheLockerRoomModule: React.FC<TheLockerRoomModuleProps> = ({
           <span className="text-xs font-semibold text-[#7A263A] flex items-center gap-1.5">
             <Users className="w-4 h-4" /> Example peer check-ins
           </span>
-          <h1 className="font-display text-2xl font-bold text-[#121518] mt-0.5">
+          <h1 className="font-display text-2xl font-semibold text-[#121518] mt-0.5">
             The Locker Room
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
@@ -151,7 +151,7 @@ export const TheLockerRoomModule: React.FC<TheLockerRoomModuleProps> = ({
       {rulesExpanded && (
         <section className="iron-surface p-5 space-y-3 border border-[#CBD5E1]">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-base font-bold text-[#121518] flex items-center gap-2">
+            <h2 className="font-display text-base font-semibold text-[#121518] flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#7A263A]" /> Locker Room Ground Rules
             </h2>
             <a
@@ -187,14 +187,14 @@ export const TheLockerRoomModule: React.FC<TheLockerRoomModuleProps> = ({
             <ShieldAlert className="w-5 h-5 text-[#E63946] flex-shrink-0" />
             <span>
               Post hidden &amp; flagged for crisis concern. If you or someone else is in distress: Samaritans{' '}
-              <a href="tel:116123" className="font-bold underline text-[#7A263A]">
+              <a href="tel:116123" className="font-semibold underline text-[#7A263A]">
                 116 123
               </a>{' '}
               · Text SHOUT to <strong>85258</strong> · Urgent medical:{' '}
-              <a href="tel:111" className="font-bold underline text-[#0284C7]">
+              <a href="tel:111" className="font-semibold underline text-[#0284C7]">
                 NHS 111
               </a>{' '}
-              or <a href="tel:999" className="font-bold underline text-[#B91C1C]">999</a>.
+              or <a href="tel:999" className="font-semibold underline text-[#B91C1C]">999</a>.
             </span>
           </div>
           <button
@@ -385,7 +385,7 @@ export const TheLockerRoomModule: React.FC<TheLockerRoomModuleProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-bold text-[#121518]">
+                    <span className="text-sm font-semibold text-[#121518]">
                       {post.author}
                     </span>
                     <span className="text-[11px] px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569]">

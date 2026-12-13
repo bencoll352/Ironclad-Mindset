@@ -66,7 +66,7 @@ export const IntegrationsModal: React.FC<IntegrationsModalProps> = ({
               <div>
                 <h2
                   id="integrations-modal-title"
-                  className="font-display text-lg font-bold text-[#121518]"
+                  className="font-display text-lg font-semibold text-[#121518]"
                 >
                   Connections and server endpoints
                 </h2>
