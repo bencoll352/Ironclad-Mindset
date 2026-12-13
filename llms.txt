@@ -1,0 +1,20 @@
+# Ironclad Mindset
+
+> Free, privacy-first UK web app for people cutting down or stopping alcohol, drugs, smoking, vaping or gambling. British English, works offline, no account needed.
+
+Safety: never stop heavy daily alcohol or substance use suddenly without medical advice. Contact NHS 111 or your GP; call 999 in an emergency.
+
+## Features
+- The Forge: multi-track progress, money protected, trigger patterns
+- Pippa: UK voice and chat recovery coach
+- Craving Reset: 60s breathing, 3-minute nicotine urge timer, gambling friction (GamCare 0808 8020 133, GAMSTOP, Gamban)
+- Move the Iron: 20-minute shift-end exercise
+- Fuel the Mind: 15-minute recipes and a £40 weekly shop
+- Playbooks and Lifelines: guides and free UK helplines
+
+## Privacy
+Check-in notes stay on the device (local storage) and are never sent to AI or workplace tools.
+
+## Links
+- App: https://bencoll352.github.io/Ironclad-Mindset/
+- Source: https://github.com/bencoll352/Ironclad-Mindset
